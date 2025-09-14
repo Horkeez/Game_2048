@@ -2,12 +2,12 @@
 {
     public class Diagnose
     {
-        public int Counter { get; set; }
+        public int CounterCurrectAnswers { get; set; }
         public string Description
         {
             get
             {
-                switch (Counter)
+                switch (CounterCurrectAnswers)
                 {
                     case 0: return "Вы кретин :)";
                     case 1: return "Вы идиот :)";
@@ -22,6 +22,13 @@
         public override string ToString()
         {
             return $"{Description}";
+        }
+
+        public int GetDiagnose(int countQuestions)
+        {
+            double percentage = (double)CounterCurrectAnswers / countQuestions * 100;
+            int resultRounding = (int)Math.Round(percentage);
+            return resultRounding;
         }
     }
 }
