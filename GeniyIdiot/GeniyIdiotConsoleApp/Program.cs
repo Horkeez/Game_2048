@@ -12,9 +12,9 @@ namespace GeniyIdiotConsoleApp
             while (flagGame)
             {
                 var userName = GetUserName();
-                var diagnose = new Diagnose();
                 var questions = RandomGenerator(GetQuestions());
                 int countQuestions = questions.Count;
+                var diagnose = new Diagnose(countQuestions);
                 int currentNumberQuestion = 1;
 
                 questions.ForEach(question =>
@@ -42,6 +42,8 @@ namespace GeniyIdiotConsoleApp
                     }
                     currentNumberQuestion++;
                 });
+
+                
 
                 PrintResult(diagnose, userName);
 
@@ -114,6 +116,17 @@ namespace GeniyIdiotConsoleApp
                     Description = "Пять свечей горело, две потухли. Сколько свечей осталось?",
                     Answer = 2
                 },
+                //new Question
+                //{
+                //    Description = "Десять друзей встретились и каждый обменялся рукопожатием. Сколько было рукопожатий?",
+                //    Answer = 45
+                //},
+                //new Question
+                //{
+                //    Description = "Сколько граней у шестигранника?",
+                //    Answer = 6
+                //},
+
             };
 
             return questions;
