@@ -116,16 +116,16 @@ namespace GeniyIdiotConsoleApp
                     Description = "Пять свечей горело, две потухли. Сколько свечей осталось?",
                     Answer = 2
                 },
-                //new Question
-                //{
-                //    Description = "Десять друзей встретились и каждый обменялся рукопожатием. Сколько было рукопожатий?",
-                //    Answer = 45
-                //},
-                //new Question
-                //{
-                //    Description = "Сколько граней у шестигранника?",
-                //    Answer = 6
-                //},
+                new Question
+                {
+                    Description = "Десять друзей встретились и каждый обменялся рукопожатием. Сколько было рукопожатий?",
+                    Answer = 45
+                },
+                new Question
+                {
+                    Description = "Сколько граней у шестигранника?",
+                    Answer = 6
+                },
 
             };
 

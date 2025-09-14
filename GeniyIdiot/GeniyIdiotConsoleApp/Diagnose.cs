@@ -9,11 +9,11 @@
             {
                 int percentage = GetCorrectAnswersPercentage();
 
-                if (percentage <= 20 ) return "Вы кретин :)";
-                if (percentage <= 40) return "Вы идиот :)";
-                if (percentage <= 60) return "Вы Дурак !";
-                if (percentage <= 75) return "Вы нормальный человек :)";
-                if (percentage <= 9) return "Вы талант :)";
+                if (percentage < 20 ) return "Вы кретин :)";
+                if (percentage < 40) return "Вы идиот :)";
+                if (percentage < 60) return "Вы Дурак !";
+                if (percentage < 75) return "Вы нормальный человек :)";
+                if (percentage <= 90) return "Вы талант :)";
                 return "Вы ГЕНИЙ !!!";
             }
         }
