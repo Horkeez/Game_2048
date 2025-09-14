@@ -20,16 +20,19 @@ namespace GeniyIdiotConsoleApp
                 questions.ForEach(question =>
                 {
                     bool flagCurrentUserAnswer = false;
+
                     while (!flagCurrentUserAnswer)
                     {
                         Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
                         string userInput = Console.ReadLine();
+
                         if (int.TryParse(userInput, out int userAnswer))
                         {
                             if (userAnswer == question.Answer)
                             {
                                 diagnose.Counter++;
                             }
+
                             flagCurrentUserAnswer = true;
                         }
                         else
@@ -41,6 +44,7 @@ namespace GeniyIdiotConsoleApp
                 });
 
                 PrintResult(diagnose, userName);
+
                 flagGame = WantToPlayAgain();
             }
             Console.WriteLine("\nИгра окончена");
@@ -49,9 +53,11 @@ namespace GeniyIdiotConsoleApp
         static bool WantToPlayAgain()
         {
             Console.Write("\nХотите сыграть еще раз? Напишите 'ДА' или 'НЕТ': ");
+
             while (true)
             {
                 string answerUser = Console.ReadLine().ToLower().Trim();
+
                 switch (answerUser)
                 {
                     case "да":
@@ -83,23 +89,28 @@ namespace GeniyIdiotConsoleApp
         {
             var questions = new List<Question>
             {
-                new Question{
+                new Question
+                {
                     Description = "Сколько будет два плюс два умноженное на два?",
                     Answer = 6
                 },
-                new Question{
+                new Question
+                {
                     Description = "Бревно нужно распилить на 10 частей. Сколько распилов нужно сделать?",
                     Answer = 9
                 },
-                new Question{
+                new Question
+                {
                     Description = "На двух руках 10 пальцев. Сколько пальцев на 5 руках?",
                     Answer = 25
                 },
-                new Question{
+                new Question
+                {
                     Description = "Укол делают каждые полчаса. Сколько нужно минут, чтобы сделать три укола?",
                     Answer = 60
                 },
-                new Question{
+                new Question
+                {
                     Description = "Пять свечей горело, две потухли. Сколько свечей осталось?",
                     Answer = 2
                 },
