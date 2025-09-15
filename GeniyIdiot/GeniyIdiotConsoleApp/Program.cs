@@ -75,6 +75,30 @@ namespace GeniyIdiotConsoleApp
                 }
             }
         }
+        static void ProcessUserAnswerForQuestion(Question question, int currentNumberQuestion, Diagnose diagnose)
+        {
+            bool flagCurrentUserAnswer = false;
+
+            while (!flagCurrentUserAnswer)
+            {
+                Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
+                string userInput = Console.ReadLine();
+
+                if (int.TryParse(userInput, out var userAnswer))
+                {
+                    if (userAnswer == question.Answer)
+                    {
+                        diagnose.Counter++;
+                    }
+
+                    flagCurrentUserAnswer = true;
+                }
+                else
+                {
+                    Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
+                }
+            }
+        }
 
         private static void PrintResult(Diagnose diagnose, string userName)
         {
