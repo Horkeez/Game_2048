@@ -14,32 +14,12 @@ namespace GeniyIdiotConsoleApp
                 var userName = GetUserName();
                 var diagnose = new Diagnose();
                 var questions = RandomGenerator(GetQuestions());
-                int countQuestions = questions.Count;
-                int currentNumberQuestion = 1;
+                var countQuestions = questions.Count;
+                var currentNumberQuestion = 1;
 
                 questions.ForEach(question =>
                 {
-                    bool flagCurrentUserAnswer = false;
-
-                    while (!flagCurrentUserAnswer)
-                    {
-                        Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
-                        string userInput = Console.ReadLine();
-
-                        if (int.TryParse(userInput, out int userAnswer))
-                        {
-                            if (userAnswer == question.Answer)
-                            {
-                                diagnose.Counter++;
-                            }
-
-                            flagCurrentUserAnswer = true;
-                        }
-                        else
-                        {
-                            Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
-                        }
-                    }
+                    ProcessUserAnswerForQuestion(question, currentNumberQuestion, diagnose);
                     currentNumberQuestion++;
                 });
 
@@ -56,7 +36,7 @@ namespace GeniyIdiotConsoleApp
 
             while (true)
             {
-                string answerUser = Console.ReadLine().ToLower().Trim();
+                var answerUser = Console.ReadLine().ToLower().Trim();
 
                 switch (answerUser)
                 {
@@ -67,6 +47,30 @@ namespace GeniyIdiotConsoleApp
                     default:
                         Console.WriteLine("Некорректный ввод. Пожалуйста, введите 'ДА' или 'НЕТ'.");
                         break;
+                }
+            }
+        }
+        static void ProcessUserAnswerForQuestion(Question question, int currentNumberQuestion, Diagnose diagnose)
+        {
+            bool flagCurrentUserAnswer = false;
+
+            while (!flagCurrentUserAnswer)
+            {
+                Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
+                string userInput = Console.ReadLine();
+
+                if (int.TryParse(userInput, out var userAnswer))
+                {
+                    if (userAnswer == question.Answer)
+                    {
+                        diagnose.Counter++;
+                    }
+
+                    flagCurrentUserAnswer = true;
+                }
+                else
+                {
+                    Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
                 }
             }
         }
