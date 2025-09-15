@@ -6,24 +6,22 @@ namespace GeniyIdiotConsoleApp
 {
     class Program
     {
-        static void Main(string[] args)
+        private static void Main()
         {
             var flagGame = true;
             while (flagGame)
             {
                 var userName = GetUserName();
                 var questions = RandomGenerator(GetQuestions());
-                int countQuestions = questions.Count;
+                var countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
-                int currentNumberQuestion = 1;
+                var currentNumberQuestion = 1;
 
                 questions.ForEach(question =>
                 {
                     ProcessUserAnswerForQuestion(question, currentNumberQuestion, diagnose);
                     currentNumberQuestion++;
                 });
-
-
 
                 PrintResult(diagnose, userName);
 
@@ -32,18 +30,38 @@ namespace GeniyIdiotConsoleApp
             Console.WriteLine("\nИгра окончена");
         }
 
-        static void ProcessUserAnswerForQuestion(Question question, int currentNumberQuestion, Diagnose diagnose)
+        private static void ProcessUserAnswerForQuestion(Question question, int currentNumberQuestion, Diagnose diagnose)
         {
-            throw new NotImplementedException();
+            var flagCurrentUserAnswer = false;
+
+            while (!flagCurrentUserAnswer)
+            {
+                Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
+                var userInput = Console.ReadLine();
+
+                if (int.TryParse(userInput, out var userAnswer))
+                {
+                    if (userAnswer == question.Answer)
+                    {
+                        diagnose.CounterCorrectAnswers++;
+                    }
+
+                    flagCurrentUserAnswer = true;
+                }
+                else
+                {
+                    Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
+                }
+            }
         }
 
-        static bool WantToPlayAgain()
+        private static bool WantToPlayAgain()
         {
             Console.Write("\nХотите сыграть еще раз? Напишите 'ДА' или 'НЕТ': ");
 
             while (true)
             {
-                string answerUser = Console.ReadLine().ToLower().Trim();
+                var answerUser = Console.ReadLine().ToLower().Trim();
 
                 switch (answerUser)
                 {
@@ -58,13 +76,13 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        static void PrintResult(Diagnose diagnose, string userName)
+        private static void PrintResult(Diagnose diagnose, string userName)
         {
-            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCurrectAnswers);
+            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCorrectAnswers);
             Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
         }
 
-        static string GetUserName()
+        private static string GetUserName()
         {
             Console.WriteLine("Как Вас зовут ?");
             var userName = Console.ReadLine();
@@ -72,7 +90,7 @@ namespace GeniyIdiotConsoleApp
             return userName;
         }
 
-        static List<Question> GetQuestions()
+        private static List<Question> GetQuestions()
         {
             var questions = new List<Question>
             {
@@ -106,7 +124,7 @@ namespace GeniyIdiotConsoleApp
             return questions;
         }
 
-        static List<T> RandomGenerator<T>(List<T> questions)
+        private static List<T> RandomGenerator<T>(List<T> questions)
         {
             var result = questions.OrderBy(x => Guid.NewGuid()).ToList();
             return result;
