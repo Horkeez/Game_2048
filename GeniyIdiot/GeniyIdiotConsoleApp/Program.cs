@@ -6,12 +6,12 @@ namespace GeniyIdiotConsoleApp
 {
     class Program
     {
-        static void Main(string[] args)
+        static void Main()
         {
             var flagGame = true;
             while (flagGame)
             {
-                var userName = GetUserName();
+                var userFullName = GetUserName();
                 var questions = RandomGenerator(GetQuestions());
                 int countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
@@ -43,9 +43,9 @@ namespace GeniyIdiotConsoleApp
                     currentNumberQuestion++;
                 });
 
-                
+                PrintResult(diagnose, userFullName);
 
-                PrintResult(diagnose, userName);
+                var user = new User(userFullName, diagnose);
 
                 flagGame = WantToPlayAgain();
             }
@@ -81,10 +81,29 @@ namespace GeniyIdiotConsoleApp
 
         static string GetUserName()
         {
-            Console.WriteLine("Как Вас зовут ?");
-            var userName = Console.ReadLine();
-            Console.WriteLine($"\nПриступим к игре! {userName}");
-            return userName;
+            Console.WriteLine("Напишите свое имя: ");
+            var firstName = CheckingCorrectNameEntry();
+            var lastName = CheckingCorrectNameEntry();
+            var fullName = $"{firstName} {lastName}";
+            Console.WriteLine($"\nПриступим к игре! {firstName}");
+            return fullName;
+        }
+        static string CheckingCorrectNameEntry()
+        {
+            var inputString = Console.ReadLine();
+            bool flagInputString = string.IsNullOrWhiteSpace(inputString);
+            while (true)
+            {
+                if(flagInputString)
+                {
+                    return inputString;
+                }
+                else
+                {
+                    Console.WriteLine("Ошибка ввода(поле не может быть пустым!)\nПовторите попытку: ");
+                    inputString = Console.ReadLine();
+                }
+            }
         }
 
         static List<Question> GetQuestions()
