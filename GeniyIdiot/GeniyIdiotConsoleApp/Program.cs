@@ -19,37 +19,22 @@ namespace GeniyIdiotConsoleApp
 
                 questions.ForEach(question =>
                 {
-                    bool flagCurrentUserAnswer = false;
-
-                    while (!flagCurrentUserAnswer)
-                    {
-                        Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
-                        string userInput = Console.ReadLine();
-
-                        if (int.TryParse(userInput, out int userAnswer))
-                        {
-                            if (userAnswer == question.Answer)
-                            {
-                                diagnose.CounterCurrectAnswers++;
-                            }
-
-                            flagCurrentUserAnswer = true;
-                        }
-                        else
-                        {
-                            Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
-                        }
-                    }
+                    ProcessUserAnswerForQuestion(question, currentNumberQuestion, diagnose);
                     currentNumberQuestion++;
                 });
 
-                
+
 
                 PrintResult(diagnose, userName);
 
                 flagGame = WantToPlayAgain();
             }
             Console.WriteLine("\nИгра окончена");
+        }
+
+        static void ProcessUserAnswerForQuestion(Question question, int currentNumberQuestion, Diagnose diagnose)
+        {
+            throw new NotImplementedException();
         }
 
         static bool WantToPlayAgain()
