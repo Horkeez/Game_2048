@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Collections.Generic;
 
@@ -12,9 +12,9 @@ namespace GeniyIdiotConsoleApp
             while (flagGame)
             {
                 var userName = GetUserName();
-                var diagnose = new Diagnose();
                 var questions = RandomGenerator(GetQuestions());
                 var countQuestions = questions.Count;
+                var diagnose = new Diagnose(countQuestions);
                 var currentNumberQuestion = 1;
 
                 questions.ForEach(question =>
@@ -22,7 +22,7 @@ namespace GeniyIdiotConsoleApp
                     ProcessUserAnswerForQuestion(question, currentNumberQuestion, diagnose);
                     currentNumberQuestion++;
                 });
-
+                
                 PrintResult(diagnose, userName);
 
                 flagGame = WantToPlayAgain();
@@ -50,20 +50,21 @@ namespace GeniyIdiotConsoleApp
                 }
             }
         }
+        
         static void ProcessUserAnswerForQuestion(Question question, int currentNumberQuestion, Diagnose diagnose)
         {
-            bool flagCurrentUserAnswer = false;
+            var flagCurrentUserAnswer = false;
 
             while (!flagCurrentUserAnswer)
             {
                 Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
-                string userInput = Console.ReadLine();
+                var userInput = Console.ReadLine();
 
                 if (int.TryParse(userInput, out var userAnswer))
                 {
                     if (userAnswer == question.Answer)
                     {
-                        diagnose.Counter++;
+                        diagnose.CounterCurrectAnswers++;
                     }
 
                     flagCurrentUserAnswer = true;
@@ -77,7 +78,7 @@ namespace GeniyIdiotConsoleApp
 
         static void PrintResult(Diagnose diagnose, string userName)
         {
-            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.Counter);
+            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCurrectAnswers);
             Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
         }
 

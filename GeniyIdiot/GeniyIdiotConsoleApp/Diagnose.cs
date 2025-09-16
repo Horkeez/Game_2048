@@ -1,27 +1,32 @@
 ﻿namespace GeniyIdiotConsoleApp
 {
-    public class Diagnose
+    public class Diagnose(int countQuestions)
     {
-        public int Counter { get; set; }
+        public int CounterCurrectAnswers { get; set; }
         public string Description
         {
             get
             {
-                switch (Counter)
-                {
-                    case 0: return "Вы кретин :)";
-                    case 1: return "Вы идиот :)";
-                    case 2: return "Вы Дурак !";
-                    case 3: return "Вы нормальный человек :)";
-                    case 4: return "Вы талант :)";
-                    case 5: return "Вы ГЕНИЙ !!!";
-                    default: return "Кто же ВЫ ??";
-                }
+                int percentage = GetCorrectAnswersPercentage();
+
+                if (percentage < 20 ) return "Вы кретин :)";
+                if (percentage < 40) return "Вы идиот :)";
+                if (percentage < 60) return "Вы Дурак !";
+                if (percentage < 75) return "Вы нормальный человек :)";
+                if (percentage <= 90) return "Вы талант :)";
+                return "Вы ГЕНИЙ !!!";
             }
         }
         public override string ToString()
         {
             return $"{Description}";
+        }
+
+        public int GetCorrectAnswersPercentage()
+        {
+            double percentage = (double)CounterCurrectAnswers / countQuestions * 100;
+            int resultRounding = (int)Math.Round(percentage);
+            return resultRounding;
         }
     }
 }
