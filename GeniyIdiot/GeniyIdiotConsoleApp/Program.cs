@@ -64,7 +64,7 @@ namespace GeniyIdiotConsoleApp
                 {
                     if (userAnswer == question.Answer)
                     {
-                        diagnose.CounterCurrectAnswers++;
+                        diagnose.CounterCorrectAnswers++;
                     }
 
                     flagCurrentUserAnswer = true;
@@ -78,7 +78,7 @@ namespace GeniyIdiotConsoleApp
 
         static void PrintResult(Diagnose diagnose, string userName)
         {
-            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCurrectAnswers);
+            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCorrectAnswers);
             Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
         }
 

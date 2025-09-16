@@ -2,7 +2,7 @@
 {
     public class Diagnose(int countQuestions)
     {
-        public int CounterCurrectAnswers { get; set; }
+        public int CounterCorrectAnswers { get; set; }
         public string Description
         {
             get
@@ -24,7 +24,7 @@
 
         public int GetCorrectAnswersPercentage()
         {
-            double percentage = (double)CounterCurrectAnswers / countQuestions * 100;
+            double percentage = (double)CounterCorrectAnswers / countQuestions * 100;
             int resultRounding = (int)Math.Round(percentage);
             return resultRounding;
         }
