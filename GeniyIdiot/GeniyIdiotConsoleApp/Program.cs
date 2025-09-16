@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Collections.Generic;
 
@@ -52,12 +52,12 @@ namespace GeniyIdiotConsoleApp
         }
         static void ProcessUserAnswerForQuestion(Question question, int currentNumberQuestion, Diagnose diagnose)
         {
-            bool flagCurrentUserAnswer = false;
+            var flagCurrentUserAnswer = false;
 
             while (!flagCurrentUserAnswer)
             {
                 Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
-                string userInput = Console.ReadLine();
+                var userInput = Console.ReadLine();
 
                 if (int.TryParse(userInput, out var userAnswer))
                 {
