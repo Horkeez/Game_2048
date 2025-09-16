@@ -30,31 +30,6 @@ namespace GeniyIdiotConsoleApp
             Console.WriteLine("\nИгра окончена");
         }
 
-        private static void ProcessUserAnswerForQuestion(Question question, int currentNumberQuestion, Diagnose diagnose)
-        {
-            var flagCurrentUserAnswer = false;
-
-            while (!flagCurrentUserAnswer)
-            {
-                Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
-                var userInput = Console.ReadLine();
-
-                if (int.TryParse(userInput, out var userAnswer))
-                {
-                    if (userAnswer == question.Answer)
-                    {
-                        diagnose.CounterCorrectAnswers++;
-                    }
-
-                    flagCurrentUserAnswer = true;
-                }
-                else
-                {
-                    Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
-                }
-            }
-        }
-
         private static bool WantToPlayAgain()
         {
             Console.Write("\nХотите сыграть еще раз? Напишите 'ДА' или 'НЕТ': ");
@@ -88,7 +63,7 @@ namespace GeniyIdiotConsoleApp
                 {
                     if (userAnswer == question.Answer)
                     {
-                        diagnose.Counter++;
+                        diagnose.CounterCorrectAnswers++;
                     }
 
                     flagCurrentUserAnswer = true;
