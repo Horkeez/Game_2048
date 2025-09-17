@@ -6,40 +6,20 @@ namespace GeniyIdiotConsoleApp
 {
     class Program
     {
-        static void Main()
+        private static void Main()
         {
             var flagGame = true;
             while (flagGame)
             {
                 var userFullName = GetUserName();
                 var questions = RandomGenerator(GetQuestions());
-                int countQuestions = questions.Count;
+                var countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
-                int currentNumberQuestion = 1;
+                var currentNumberQuestion = 1;
 
                 questions.ForEach(question =>
                 {
-                    bool flagCurrentUserAnswer = false;
-
-                    while (!flagCurrentUserAnswer)
-                    {
-                        Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
-                        string userInput = Console.ReadLine();
-
-                        if (int.TryParse(userInput, out int userAnswer))
-                        {
-                            if (userAnswer == question.Answer)
-                            {
-                                diagnose.CounterCurrectAnswers++;
-                            }
-
-                            flagCurrentUserAnswer = true;
-                        }
-                        else
-                        {
-                            Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
-                        }
-                    }
+                    ProcessUserAnswerForQuestion(question, currentNumberQuestion, diagnose);
                     currentNumberQuestion++;
                 });
 
@@ -52,13 +32,13 @@ namespace GeniyIdiotConsoleApp
             Console.WriteLine("\nИгра окончена");
         }
 
-        static bool WantToPlayAgain()
+        private static bool WantToPlayAgain()
         {
             Console.Write("\nХотите сыграть еще раз? Напишите 'ДА' или 'НЕТ': ");
 
             while (true)
             {
-                string answerUser = Console.ReadLine().ToLower().Trim();
+                var answerUser = Console.ReadLine().ToLower().Trim();
 
                 switch (answerUser)
                 {
@@ -73,28 +53,55 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        static void PrintResult(Diagnose diagnose, string userName)
+        private static void ProcessUserAnswerForQuestion(Question question, int currentNumberQuestion, Diagnose diagnose)
+        {
+            var flagCurrentUserAnswer = false;
+
+            while (!flagCurrentUserAnswer)
+            {
+                Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
+                var userInput = Console.ReadLine();
+
+                if (int.TryParse(userInput, out var userAnswer))
+                {
+                    if (userAnswer == question.Answer)
+                    {
+                        diagnose.CounterCurrectAnswers++;
+                    }
+
+                    flagCurrentUserAnswer = true;
+                }
+                else
+                {
+                    Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
+                }
+            }
+        }
+
+        private static void PrintResult(Diagnose diagnose, string userName)
         {
             Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCurrectAnswers);
             Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
         }
 
-        static string GetUserName()
+        private static string GetUserName()
         {
             Console.WriteLine("Напишите свое имя: ");
             var firstName = CheckingCorrectNameEntry();
+            Console.WriteLine("Напишите свою фамилию: ");
             var lastName = CheckingCorrectNameEntry();
             var fullName = $"{firstName} {lastName}";
             Console.WriteLine($"\nПриступим к игре! {firstName}");
             return fullName;
         }
-        static string CheckingCorrectNameEntry()
+
+        private static string CheckingCorrectNameEntry()
         {
             var inputString = Console.ReadLine();
-            bool flagInputString = string.IsNullOrWhiteSpace(inputString);
+            var flagInputString = string.IsNullOrWhiteSpace(inputString);
             while (true)
             {
-                if(flagInputString)
+                if (!flagInputString)
                 {
                     return inputString;
                 }
@@ -102,11 +109,12 @@ namespace GeniyIdiotConsoleApp
                 {
                     Console.WriteLine("Ошибка ввода(поле не может быть пустым!)\nПовторите попытку: ");
                     inputString = Console.ReadLine();
+                    flagInputString = string.IsNullOrWhiteSpace(inputString);
                 }
             }
         }
 
-        static List<Question> GetQuestions()
+        private static List<Question> GetQuestions()
         {
             var questions = new List<Question>
             {
@@ -140,7 +148,7 @@ namespace GeniyIdiotConsoleApp
             return questions;
         }
 
-        static List<T> RandomGenerator<T>(List<T> questions)
+        private static List<T> RandomGenerator<T>(List<T> questions)
         {
             var result = questions.OrderBy(x => Guid.NewGuid()).ToList();
             return result;
