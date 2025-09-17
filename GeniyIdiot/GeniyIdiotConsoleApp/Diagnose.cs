@@ -24,8 +24,8 @@
 
         public int GetCorrectAnswersPercentage()
         {
-            double percentage = (double)CounterCorrectAnswers / countQuestions * 100;
-            int resultRounding = (int)Math.Round(percentage);
+            var percentage = (double)CounterCorrectAnswers / countQuestions * 100;
+            var resultRounding = (int)Math.Round(percentage);
             return resultRounding;
         }
     }
