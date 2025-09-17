@@ -6,7 +6,7 @@ namespace GeniyIdiotConsoleApp
 {
     class Program
     {
-        static void Main(string[] args)
+        private static void Main(string[] args)
         {
             var flagGame = true;
             while (flagGame)
@@ -37,7 +37,7 @@ namespace GeniyIdiotConsoleApp
             Console.WriteLine("\nИгра окончена");
         }
 
-        static int GetValidUserResponse()
+        private static int GetValidUserResponse()
         {
             while (true)
             {
@@ -58,7 +58,7 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        static bool WantToPlayAgain()
+        private static bool WantToPlayAgain()
         {
             Console.Write("\nХотите сыграть еще раз? Напишите 'ДА' или 'НЕТ': ");
 
@@ -79,13 +79,13 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        static void PrintResult(Diagnose diagnose, string userName)
+        private static void PrintResult(Diagnose diagnose, string userName)
         {
             Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCorrectAnswers);
             Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
         }
 
-        static string GetUserName()
+        private static string GetUserName()
         {
             Console.WriteLine("Как Вас зовут ?");
             var userName = Console.ReadLine();
@@ -93,7 +93,7 @@ namespace GeniyIdiotConsoleApp
             return userName;
         }
 
-        static List<Question> GetQuestions()
+        private static List<Question> GetQuestions()
         {
             var questions = new List<Question>
             {
@@ -127,7 +127,7 @@ namespace GeniyIdiotConsoleApp
             return questions;
         }
 
-        static List<T> RandomGenerator<T>(List<T> questions)
+        private static List<T> RandomGenerator<T>(List<T> questions)
         {
             var result = questions.OrderBy(x => Guid.NewGuid()).ToList();
             return result;
