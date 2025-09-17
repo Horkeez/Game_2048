@@ -6,7 +6,7 @@ namespace GeniyIdiotConsoleApp
 {
     class Program
     {
-        private static void Main(string[] args)
+        private static void Main()
         {
             var flagGame = true;
             while (flagGame)
@@ -30,7 +30,7 @@ namespace GeniyIdiotConsoleApp
                     currentNumberQuestion++;
                 });
 
-                PrintResult(diagnose, userName);
+                PrintResult(diagnose, userFullName);
 
                 flagGame = WantToPlayAgain();
             }

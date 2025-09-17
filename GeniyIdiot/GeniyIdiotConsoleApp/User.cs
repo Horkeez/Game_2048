@@ -19,7 +19,7 @@ namespace GeniyIdiotConsoleApp
 
         public override string ToString()
         {
-            return $"{FullName,-25}{Diagnose.CounterCurrectAnswers,-30}{Diagnose}";
+            return $"{FullName,-25}{Diagnose.CounterCorrectAnswers,-30}{Diagnose}";
         }
 
     }
