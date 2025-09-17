@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Collections.Generic;
 
@@ -6,7 +6,7 @@ namespace GeniyIdiotConsoleApp
 {
     class Program
     {
-        private static void Main()
+        private static void Main(string[] args)
         {
             var flagGame = true;
             while (flagGame)
@@ -19,17 +19,43 @@ namespace GeniyIdiotConsoleApp
 
                 questions.ForEach(question =>
                 {
-                    ProcessUserAnswerForQuestion(question, currentNumberQuestion, diagnose);
+                    Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
+                    var userAnswer = GetValidUserResponse();
+
+                    if (userAnswer == question.Answer)
+                    {
+                        diagnose.CounterCorrectAnswers++;
+                    }
+
                     currentNumberQuestion++;
                 });
 
-                PrintResult(diagnose, userFullName);
-
-                var user = new User(userFullName, diagnose);
+                PrintResult(diagnose, userName);
 
                 flagGame = WantToPlayAgain();
             }
             Console.WriteLine("\nИгра окончена");
+        }
+
+        private static int GetValidUserResponse()
+        {
+            while (true)
+            {
+                var userInput = Console.ReadLine();
+
+                try
+                {
+                    return Convert.ToInt32(userInput);
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
+                }
+                catch (OverflowException)
+                {
+                    Console.WriteLine("\nВведенное число слишком большое, попробуйте еще раз");
+                }
+            }
         }
 
         private static bool WantToPlayAgain()
@@ -53,34 +79,9 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        private static void ProcessUserAnswerForQuestion(Question question, int currentNumberQuestion, Diagnose diagnose)
-        {
-            var flagCurrentUserAnswer = false;
-
-            while (!flagCurrentUserAnswer)
-            {
-                Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
-                var userInput = Console.ReadLine();
-
-                if (int.TryParse(userInput, out var userAnswer))
-                {
-                    if (userAnswer == question.Answer)
-                    {
-                        diagnose.CounterCurrectAnswers++;
-                    }
-
-                    flagCurrentUserAnswer = true;
-                }
-                else
-                {
-                    Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
-                }
-            }
-        }
-
         private static void PrintResult(Diagnose diagnose, string userName)
         {
-            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCurrectAnswers);
+            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCorrectAnswers);
             Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
         }
 
