@@ -14,7 +14,7 @@ namespace GeniyIdiotConsoleApp
             var flagGame = true;
             while (flagGame)
             {
-                var userFullName = GetUserName();
+                var userName = GetUserName();
                 var questions = RandomGenerator(GetQuestions());
                 var countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
@@ -33,9 +33,9 @@ namespace GeniyIdiotConsoleApp
                     currentNumberQuestion++;
                 });
 
-                PrintResult(diagnose, userFullName);
+                PrintResult(diagnose, userName);
 
-                var user = new User(userFullName, diagnose);
+                var user = new User(userName, diagnose);
 
                 SaveResultUser(user);
 
