@@ -8,17 +8,17 @@ namespace GeniyIdiotConsoleApp
 {
     public class User
     {
-        public string FullName { get; set; }
+        public string Name { get; set; }
         public Diagnose Diagnose { get; set; }
         
         public User(string fullName, Diagnose diagnose)
         {
-            FullName = fullName;
+            Name = fullName;
             Diagnose = diagnose;
         }
         public override string ToString()
         {
-            return $"{FullName}: кол-во правильных ответов - {Diagnose.CounterCorrectAnswers} | ДИАГНОЗ - {Diagnose}";
+            return $"{Name}: кол-во правильных ответов - {Diagnose.CounterCorrectAnswers} | ДИАГНОЗ - {Diagnose}";
         }  
 
     }
