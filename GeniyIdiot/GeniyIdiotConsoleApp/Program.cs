@@ -1,11 +1,14 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using System.IO;
 
 namespace GeniyIdiotConsoleApp
 {
     class Program
     {
+        private static readonly string AppDirectory = AppDomain.CurrentDomain.BaseDirectory;
+        private static readonly string ResultsFilePath = Path.Combine(AppDirectory, "data_Games_Users.txt");
         private static void Main()
         {
             var flagGame = true;
@@ -32,9 +35,35 @@ namespace GeniyIdiotConsoleApp
 
                 PrintResult(diagnose, userFullName);
 
+                var user = new User(userFullName, diagnose);
+
+                SaveResultUser(user);
+
+                if(WantToViewResults())
+                {
+                    ViewResultsGames();
+                }
+
                 flagGame = WantToPlayAgain();
             }
             Console.WriteLine("\nИгра окончена");
+        }
+
+        private static void ViewResultsGames()
+        {
+            var gameResults = File.ReadAllText(ResultsFilePath);
+            Console.WriteLine("______________________________Результаты предыдущих игр______________________________");
+            Console.WriteLine();
+            foreach (var result in gameResults)
+            {
+                Console.Write(result);
+            }
+        }
+
+        private static void SaveResultUser(User user)
+        {
+            var dataUser = user.ToString();
+            File.AppendAllText(ResultsFilePath, dataUser + Environment.NewLine);
         }
 
         private static int GetValidUserResponse()
@@ -60,8 +89,19 @@ namespace GeniyIdiotConsoleApp
 
         private static bool WantToPlayAgain()
         {
-            Console.Write("\nХотите сыграть еще раз? Напишите 'ДА' или 'НЕТ': ");
+            Console.Write("\nХотите сыграть еще раз? ");
 
+            return GetYesNoResponse();
+        }
+        private static bool WantToViewResults()
+        {
+            Console.Write("\nХотите посмотреть результаты предыдущих игр? ");
+
+            return GetYesNoResponse();
+        }
+        private static bool GetYesNoResponse()
+        {
+            Console.WriteLine("Напишите 'ДА' или 'НЕТ':");
             while (true)
             {
                 var answerUser = Console.ReadLine().ToLower().Trim();
@@ -88,12 +128,9 @@ namespace GeniyIdiotConsoleApp
         private static string GetUserName()
         {
             Console.WriteLine("Напишите свое имя: ");
-            var firstName = CheckingCorrectNameEntry();
-            Console.WriteLine("Напишите свою фамилию: ");
-            var lastName = CheckingCorrectNameEntry();
-            var fullName = $"{firstName} {lastName}";
-            Console.WriteLine($"\nПриступим к игре! {firstName}");
-            return fullName;
+            var userName = CheckingCorrectNameEntry();
+            Console.WriteLine($"\nПриступим к игре! {userName}");
+            return userName;
         }
 
         private static string CheckingCorrectNameEntry()

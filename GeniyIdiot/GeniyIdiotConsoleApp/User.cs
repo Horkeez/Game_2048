@@ -16,11 +16,10 @@ namespace GeniyIdiotConsoleApp
             FullName = fullName;
             Diagnose = diagnose;
         }
-
         public override string ToString()
         {
-            return $"{FullName,-25}{Diagnose.CounterCorrectAnswers,-30}{Diagnose}";
-        }
+            return $"{FullName}: кол-во правильных ответов - {Diagnose.CounterCorrectAnswers} | ДИАГНОЗ - {Diagnose}";
+        }  
 
     }
 }
