@@ -8,7 +8,6 @@
             get
             {
                 int percentage = GetCorrectAnswersPercentage();
-
                 if (percentage < 20 ) return "Кретин";
                 if (percentage < 40) return "Идиот";
                 if (percentage < 60) return "Дурак";

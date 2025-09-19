@@ -52,8 +52,9 @@ namespace GeniyIdiotConsoleApp
         private static void ViewResultsGames()
         {
             var gameResults = File.ReadAllText(ResultsFilePath);
-            Console.WriteLine("______________________________Результаты предыдущих игр______________________________");
+            Console.WriteLine("_______________________________Результаты предыдущих игр_______________________________");
             Console.WriteLine();
+
             foreach (var result in gameResults)
             {
                 Console.Write(result);
