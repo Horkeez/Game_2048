@@ -9,12 +9,12 @@
             {
                 int percentage = GetCorrectAnswersPercentage();
 
-                if (percentage < 20 ) return "Вы кретин :)";
-                if (percentage < 40) return "Вы идиот :)";
-                if (percentage < 60) return "Вы Дурак !";
-                if (percentage < 75) return "Вы нормальный человек :)";
-                if (percentage <= 90) return "Вы талант :)";
-                return "Вы ГЕНИЙ !!!";
+                if (percentage < 20 ) return "Кретин";
+                if (percentage < 40) return "Идиот";
+                if (percentage < 60) return "Дурак";
+                if (percentage < 75) return "Нормальный";
+                if (percentage <= 90) return "Талант";
+                return "Гений";
             }
         }
         public override string ToString()
