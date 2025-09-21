@@ -6,7 +6,7 @@
         public int Answer { get; set; }
         public override string ToString()
         {
-            return $"{Description}";
+            return $"{Description} {Answer}";
         }
     }
 }

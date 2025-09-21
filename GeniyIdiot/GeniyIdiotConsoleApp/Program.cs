@@ -7,8 +7,6 @@ namespace GeniyIdiotConsoleApp
 {
     class Program
     {
-        private static readonly string AppDirectory = AppDomain.CurrentDomain.BaseDirectory;
-        private static readonly string ResultsFilePath = Path.Combine(AppDirectory, "data_Games_Users.txt");
         private static void Main()
         {
             var flagGame = true;
@@ -19,10 +17,12 @@ namespace GeniyIdiotConsoleApp
                 var countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
                 var currentNumberQuestion = 1;
+                var usersResultRep = new UsersResultRepository();
+                var questionsRep = new QuestionsRepository();
 
                 questions.ForEach(question =>
                 {
-                    Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question}");
+                    Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question.Description}");
                     var userAnswer = GetValidUserResponse();
 
                     if (userAnswer == question.Answer)
