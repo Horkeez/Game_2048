@@ -19,6 +19,9 @@ namespace GeniyIdiotConsoleApp
                 var currentNumberQuestion = 1;
                 var usersResultRep = new UsersResultRepository();
                 var questionsRep = new QuestionsRepository();
+                var fileManager = new FileManager();
+
+                questions.ForEach(question => questionsRep.Questions.Add(question.ToString()));
 
                 questions.ForEach(question =>
                 {
@@ -37,11 +40,19 @@ namespace GeniyIdiotConsoleApp
 
                 var user = new User(userName, diagnose);
 
-                SaveResultUser(user);
+                usersResultRep.ResultsUsers.Add(user.ToString());
 
-                if(WantToViewResults())
+                fileManager.SaveFile(usersResultRep._fileName, usersResultRep.ResultsUsers);
+
+                if (!File.Exists(questionsRep._fileName))
                 {
-                    ViewResultsGames();
+                    fileManager.SaveFile(questionsRep._fileName, questionsRep.Questions);
+                }
+
+                if (WantToViewResults())
+                {
+                    PrintHeaderGames();
+                    fileManager.GetDataFile(usersResultRep._fileName);
                 }
 
                 flagGame = WantToPlayAgain();
@@ -49,22 +60,10 @@ namespace GeniyIdiotConsoleApp
             Console.WriteLine("\nИгра окончена");
         }
 
-        private static void ViewResultsGames()
+        private static void PrintHeaderGames()
         {
-            var gameResults = File.ReadAllText(ResultsFilePath);
             Console.WriteLine("_______________________________Результаты предыдущих игр_______________________________");
             Console.WriteLine();
-
-            foreach (var result in gameResults)
-            {
-                Console.Write(result);
-            }
-        }
-
-        private static void SaveResultUser(User user)
-        {
-            var dataUser = user.ToString();
-            File.AppendAllText(ResultsFilePath, dataUser + Environment.NewLine);
         }
 
         private static int GetValidUserResponse()
