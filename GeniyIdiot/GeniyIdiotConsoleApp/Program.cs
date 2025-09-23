@@ -13,7 +13,7 @@ namespace GeniyIdiotConsoleApp
             while (flagGame)
             {
                 var userName = UsersResultRepository.GetUserName();
-                var questions = QuestionsRepository.RandomGeneratorQuestions(QuestionsRepository.GetQuestions());
+                var questions = QuestionsRepository.RandomGeneratorQuestions(QuestionsRepository.GetAll());
                 var countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
                 var currentNumberQuestion = 1;
@@ -31,7 +31,7 @@ namespace GeniyIdiotConsoleApp
                     currentNumberQuestion++;
                 });
 
-                UsersResultRepository.PrintResult(diagnose, userName);
+                UsersResultRepository.PrintResultUser(diagnose, userName);
 
                 var user = new User(userName, diagnose);
 
