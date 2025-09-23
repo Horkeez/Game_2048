@@ -17,9 +17,6 @@ namespace GeniyIdiotConsoleApp
                 var countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
                 var currentNumberQuestion = 1;
-                //var usersResultRep = new UsersResultRepository();
-                //var questionsRep = new QuestionsRepository();
-                //var fileManager = new FileManager();
 
                 questions.ForEach(question =>
                 {

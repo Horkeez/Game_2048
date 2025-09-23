@@ -8,7 +8,7 @@ namespace GeniyIdiotConsoleApp
 {
     public class UsersResultRepository
     {
-        public readonly string FileName = "UsersResults.txt";   
+        public readonly string FileName = "UsersResults.txt";
 
         public List<User> ResultsUsers = new List<User>();
 
