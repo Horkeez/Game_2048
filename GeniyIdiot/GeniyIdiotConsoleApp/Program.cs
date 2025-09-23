@@ -12,8 +12,8 @@ namespace GeniyIdiotConsoleApp
             var flagGame = true;
             while (flagGame)
             {
-                var userName = GetUserName();
-                var questions = RandomGenerator(GetQuestions());
+                var userName = UsersResultRepository.GetUserName();
+                var questions = QuestionsRepository.RandomGeneratorQuestions(QuestionsRepository.GetQuestions());
                 var countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
                 var currentNumberQuestion = 1;
@@ -36,7 +36,7 @@ namespace GeniyIdiotConsoleApp
                     currentNumberQuestion++;
                 });
 
-                PrintResult(diagnose, userName);
+                UsersResultRepository.PrintResult(diagnose, userName);
 
                 var user = new User(userName, diagnose);
 
@@ -66,39 +66,13 @@ namespace GeniyIdiotConsoleApp
             Console.WriteLine();
         }
 
-        private static int GetValidUserResponse()
-        {
-            while (true)
-            {
-                var userInput = Console.ReadLine();
-
-                try
-                {
-                    return Convert.ToInt32(userInput);
-                }
-                catch (FormatException)
-                {
-                    Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
-                }
-                catch (OverflowException)
-                {
-                    Console.WriteLine("\nВведенное число слишком большое, попробуйте еще раз");
-                }
-            }
-        }
-
         private static bool WantToPlayAgain()
         {
             Console.Write("\nХотите сыграть еще раз? ");
 
             return GetYesNoResponse();
         }
-        private static bool WantToViewResults()
-        {
-            Console.Write("\nХотите посмотреть результаты предыдущих игр? ");
 
-            return GetYesNoResponse();
-        }
         private static bool GetYesNoResponse()
         {
             Console.WriteLine("Напишите 'ДА' или 'НЕТ':");
@@ -119,21 +93,7 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        private static void PrintResult(Diagnose diagnose, string userName)
-        {
-            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCorrectAnswers);
-            Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
-        }
-
-        private static string GetUserName()
-        {
-            Console.WriteLine("Напишите свое имя: ");
-            var userName = CheckingCorrectNameEntry();
-            Console.WriteLine($"\nПриступим к игре! {userName}");
-            return userName;
-        }
-
-        private static string CheckingCorrectNameEntry()
+        public static string CheckingCorrectNameEntry()
         {
             var inputString = Console.ReadLine();
             var flagInputString = string.IsNullOrWhiteSpace(inputString);
@@ -152,41 +112,7 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        private static List<Question> GetQuestions()
-        {
-            var questions = new List<Question>
-            {
-                new Question
-                {
-                    Description = "Сколько будет два плюс два умноженное на два?",
-                    Answer = 6
-                },
-                new Question
-                {
-                    Description = "Бревно нужно распилить на 10 частей. Сколько распилов нужно сделать?",
-                    Answer = 9
-                },
-                new Question
-                {
-                    Description = "На двух руках 10 пальцев. Сколько пальцев на 5 руках?",
-                    Answer = 25
-                },
-                new Question
-                {
-                    Description = "Укол делают каждые полчаса. Сколько нужно минут, чтобы сделать три укола?",
-                    Answer = 60
-                },
-                new Question
-                {
-                    Description = "Пять свечей горело, две потухли. Сколько свечей осталось?",
-                    Answer = 2
-                },
-            };
-
-            return questions;
-        }
-
-        private static List<T> RandomGenerator<T>(List<T> questions)
+        private static List<T> RandomGeneratorQuestions<T>(List<T> questions)
         {
             var result = questions.OrderBy(x => Guid.NewGuid()).ToList();
             return result;
