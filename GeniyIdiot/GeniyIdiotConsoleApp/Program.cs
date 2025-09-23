@@ -12,13 +12,11 @@ namespace GeniyIdiotConsoleApp
             var flagGame = true;
             while (flagGame)
             {
-                var userResultRep = new UsersResultRepository();
                 var userName = UsersResultRepository.GetUserName();
                 var questions = QuestionsRepository.RandomGeneratorQuestions(QuestionsRepository.GetAll());
                 var countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
                 var currentNumberQuestion = 1;
-                var users = new List<User>();
 
                 questions.ForEach(question =>
                 {
@@ -35,16 +33,15 @@ namespace GeniyIdiotConsoleApp
 
                 UsersResultRepository.PrintResultUser(diagnose, userName);
 
-                var user = new User(userName, diagnose);
+                UsersResultRepository.AddUser(new User(userName, diagnose));
 
-                userResultRep.Users.Add(user);
+                UsersResultRepository.SaveResultToFile();
 
-                userResultRep.SaveResultToFile();
-
-                if (WantToViewResults())
+                if (UsersResultRepository.WantToViewResults())
                 {
                     PrintHeaderGames();
-                    fileManager.GetDataFile(usersResultRep._fileName);
+                    var results = UsersResultRepository.GetDataFile();
+                    UsersResultRepository.Print(results);
                 }
 
                 flagGame = WantToPlayAgain();
@@ -65,7 +62,7 @@ namespace GeniyIdiotConsoleApp
             return GetYesNoResponse();
         }
 
-        private static bool GetYesNoResponse()
+        public static bool GetYesNoResponse()
         {
             Console.WriteLine("Напишите 'ДА' или 'НЕТ':");
             while (true)

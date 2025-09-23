@@ -2,50 +2,56 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace GeniyIdiotConsoleApp
 {
     public class UsersResultRepository
     {
-        private string _fileName = "UsersResults.txt";
+        private static string _fileName = "UsersResults.txt";
 
-        public List<User> Users {  get; set; } = new List<User>();
+        public static List<User> Users {  get; set; } = new List<User>();
 
-        public void SaveResultToFile()
+        public static void SaveResultToFile()
         {
             var listStrings = Users.Select(s => s.ToString()).ToList();
             var writer = new StreamWriter(_fileName, true, Encoding.UTF8);
             listStrings.ForEach(writer.WriteLine);
             writer.Close();
         }
-        
-        public void Print(List<string> strings)
+
+        public static void AddUser(User user)
         {
+            Users.Add(user); 
+        }
+
+        public static void Print(List<string> strings)
+        {
+            
             foreach(var str in strings)
             {
                 Console.WriteLine(str);
             }
         }
-        public void AddUser(User user)
-        {
-            Users.Add(user);
-        }
 
-        public List<string> GetDataFromFile(string filename)
+        public static List<string> GetDataFile()
         {
             var list = new List<string>();
-            var reader = new StreamReader(filename, Encoding.UTF8);
+            var reader = new StreamReader(_fileName, Encoding.UTF8);
             while (!reader.EndOfStream)
             {
                 var line = reader.ReadLine();
-                Console.WriteLine(line);
                 list.Add(line);
             }
             reader.Close();
             return list;
         }
 
+        public static bool WantToViewResults()
+        {
+            Console.Write("\nХотите посмотреть результаты предыдущих игр? ");
+
+            return Program.GetYesNoResponse();
+        }
         public static string GetUserName()
         {
             Console.WriteLine("Напишите свое имя: ");
