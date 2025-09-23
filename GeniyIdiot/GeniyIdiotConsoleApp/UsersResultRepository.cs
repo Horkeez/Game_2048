@@ -8,16 +8,28 @@ namespace GeniyIdiotConsoleApp
 {
     public class UsersResultRepository
     {
-        public readonly string FileName = "UsersResults.txt";
+        private string _fileName = "UsersResults.txt";
 
-        public List<User> ResultsUsers = new List<User>();
+        public List<User> Users {  get; set; } = new List<User>();
 
-        public void SaveResultToFile<T>(string filename, List<T> strings)
+        public void SaveResultToFile()
         {
-            var listStrings = strings.Select(s => s.ToString()).ToList();
-            var writer = new StreamWriter(filename, true, Encoding.UTF8);
+            var listStrings = Users.Select(s => s.ToString()).ToList();
+            var writer = new StreamWriter(_fileName, true, Encoding.UTF8);
             listStrings.ForEach(writer.WriteLine);
             writer.Close();
+        }
+        
+        public void Print(List<string> strings)
+        {
+            foreach(var str in strings)
+            {
+                Console.WriteLine(str);
+            }
+        }
+        public void AddUser(User user)
+        {
+            Users.Add(user);
         }
 
         public List<string> GetDataFromFile(string filename)

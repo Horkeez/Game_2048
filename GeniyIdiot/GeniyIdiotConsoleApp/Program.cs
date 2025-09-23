@@ -12,11 +12,13 @@ namespace GeniyIdiotConsoleApp
             var flagGame = true;
             while (flagGame)
             {
+                var userResultRep = new UsersResultRepository();
                 var userName = UsersResultRepository.GetUserName();
                 var questions = QuestionsRepository.RandomGeneratorQuestions(QuestionsRepository.GetAll());
                 var countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
                 var currentNumberQuestion = 1;
+                var users = new List<User>();
 
                 questions.ForEach(question =>
                 {
@@ -35,20 +37,15 @@ namespace GeniyIdiotConsoleApp
 
                 var user = new User(userName, diagnose);
 
-                //usersResultRep.ResultsUsers.Add(user.ToString());
+                userResultRep.Users.Add(user);
 
-                //fileManager.SaveFile(usersResultRep._fileName, usersResultRep.ResultsUsers);
+                userResultRep.SaveResultToFile();
 
-                //if (!File.Exists(questionsRep._fileName))
-                //{
-                //    fileManager.SaveFile(questionsRep._fileName, questionsRep.Questions);
-                //}
-
-                //if (WantToViewResults())
-                //{
-                //    PrintHeaderGames();
-                //    fileManager.GetDataFile(usersResultRep._fileName);
-                //}
+                if (WantToViewResults())
+                {
+                    PrintHeaderGames();
+                    fileManager.GetDataFile(usersResultRep._fileName);
+                }
 
                 flagGame = WantToPlayAgain();
             }
@@ -105,12 +102,6 @@ namespace GeniyIdiotConsoleApp
                     flagInputString = string.IsNullOrWhiteSpace(inputString);
                 }
             }
-        }
-
-        private static List<T> RandomGeneratorQuestions<T>(List<T> questions)
-        {
-            var result = questions.OrderBy(x => Guid.NewGuid()).ToList();
-            return result;
         }
     }
 }
