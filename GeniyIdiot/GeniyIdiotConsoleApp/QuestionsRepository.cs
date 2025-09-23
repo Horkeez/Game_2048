@@ -8,8 +8,6 @@ namespace GeniyIdiotConsoleApp
 {
     public class QuestionsRepository
     {
-        public readonly string FileName = "Questions.txt";
-
         public List<Question> Questions = new List<Question>();
 
         public static List<Question> GetQuestions()

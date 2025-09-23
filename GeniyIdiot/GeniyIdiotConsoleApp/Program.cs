@@ -17,16 +17,14 @@ namespace GeniyIdiotConsoleApp
                 var countQuestions = questions.Count;
                 var diagnose = new Diagnose(countQuestions);
                 var currentNumberQuestion = 1;
-                var usersResultRep = new UsersResultRepository();
-                var questionsRep = new QuestionsRepository();
-                var fileManager = new FileManager();
-
-                questions.ForEach(question => questionsRep.Questions.Add(question.ToString()));
+                //var usersResultRep = new UsersResultRepository();
+                //var questionsRep = new QuestionsRepository();
+                //var fileManager = new FileManager();
 
                 questions.ForEach(question =>
                 {
                     Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question.Description}");
-                    var userAnswer = GetValidUserResponse();
+                    var userAnswer = UsersResultRepository.GetValidUserResponse();
 
                     if (userAnswer == question.Answer)
                     {
@@ -40,20 +38,20 @@ namespace GeniyIdiotConsoleApp
 
                 var user = new User(userName, diagnose);
 
-                usersResultRep.ResultsUsers.Add(user.ToString());
+                //usersResultRep.ResultsUsers.Add(user.ToString());
 
-                fileManager.SaveFile(usersResultRep._fileName, usersResultRep.ResultsUsers);
+                //fileManager.SaveFile(usersResultRep._fileName, usersResultRep.ResultsUsers);
 
-                if (!File.Exists(questionsRep._fileName))
-                {
-                    fileManager.SaveFile(questionsRep._fileName, questionsRep.Questions);
-                }
+                //if (!File.Exists(questionsRep._fileName))
+                //{
+                //    fileManager.SaveFile(questionsRep._fileName, questionsRep.Questions);
+                //}
 
-                if (WantToViewResults())
-                {
-                    PrintHeaderGames();
-                    fileManager.GetDataFile(usersResultRep._fileName);
-                }
+                //if (WantToViewResults())
+                //{
+                //    PrintHeaderGames();
+                //    fileManager.GetDataFile(usersResultRep._fileName);
+                //}
 
                 flagGame = WantToPlayAgain();
             }
