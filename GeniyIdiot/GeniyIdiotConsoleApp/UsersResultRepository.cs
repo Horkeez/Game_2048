@@ -14,10 +14,10 @@ namespace GeniyIdiotConsoleApp
         public static void SaveResultToFile()
         {
             var listStrings = Users.Select(s => s.ToString()).ToList();
-            var writer = new StreamWriter(_fileName, true, Encoding.UTF8);
-            listStrings.ForEach(writer.WriteLine);
-            writer.Close();
-
+            using (var writer = new StreamWriter(_fileName, true, Encoding.UTF8))
+            {
+                listStrings.ForEach(writer.WriteLine);
+            }
             Users.Clear();
         }
 
@@ -38,13 +38,17 @@ namespace GeniyIdiotConsoleApp
         public static List<string> GetDataFile()
         {
             var list = new List<string>();
-            var reader = new StreamReader(_fileName, Encoding.UTF8);
-            while (!reader.EndOfStream)
+            if (File.Exists(_fileName))
             {
-                var line = reader.ReadLine();
-                list.Add(line);
+                using (var reader = new StreamReader(_fileName, Encoding.UTF8))
+                {
+                    while (!reader.EndOfStream)
+                    {
+                        var line = reader.ReadLine();
+                        list.Add(line);
+                    }
+                }               
             }
-            reader.Close();
             return list;
         }
 

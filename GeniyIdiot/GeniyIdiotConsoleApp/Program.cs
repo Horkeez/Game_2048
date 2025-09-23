@@ -9,44 +9,46 @@ namespace GeniyIdiotConsoleApp
     {
         private static void Main()
         {
-            var flagGame = true;
-            while (flagGame)
+            while (PlayOneGame()) { }
+
+            Console.WriteLine("\nИгра окончена");
+        }
+
+        private static bool PlayOneGame()
+        {
+            var userName = UsersResultRepository.GetUserName();
+            var questions = QuestionsRepository.RandomGeneratorQuestions(QuestionsRepository.GetAll());
+            var countQuestions = questions.Count;
+            var diagnose = new Diagnose(countQuestions);
+            var currentNumberQuestion = 1;
+
+            questions.ForEach(question =>
             {
-                var userName = UsersResultRepository.GetUserName();
-                var questions = QuestionsRepository.RandomGeneratorQuestions(QuestionsRepository.GetAll());
-                var countQuestions = questions.Count;
-                var diagnose = new Diagnose(countQuestions);
-                var currentNumberQuestion = 1;
+                Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question.Description}");
+                var userAnswer = UsersResultRepository.GetValidUserResponse();
 
-                questions.ForEach(question =>
+                if (userAnswer == question.Answer)
                 {
-                    Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question.Description}");
-                    var userAnswer = UsersResultRepository.GetValidUserResponse();
-
-                    if (userAnswer == question.Answer)
-                    {
-                        diagnose.CounterCorrectAnswers++;
-                    }
-
-                    currentNumberQuestion++;
-                });
-
-                UsersResultRepository.PrintResultUser(diagnose, userName);
-
-                UsersResultRepository.AddUser(new User(userName, diagnose));
-
-                UsersResultRepository.SaveResultToFile();
-
-                if (UsersResultRepository.WantToViewResults())
-                {
-                    PrintHeaderGames();
-                    var results = UsersResultRepository.GetDataFile();
-                    UsersResultRepository.Print(results);
+                    diagnose.CounterCorrectAnswers++;
                 }
 
-                flagGame = WantToPlayAgain();
+                currentNumberQuestion++;
+            });
+
+            UsersResultRepository.PrintResultUser(diagnose, userName);
+
+            UsersResultRepository.AddUser(new User(userName, diagnose));
+
+            UsersResultRepository.SaveResultToFile();
+
+            if (UsersResultRepository.WantToViewResults())
+            {
+                PrintHeaderGames();
+                var results = UsersResultRepository.GetDataFile();
+                UsersResultRepository.Print(results);
             }
-            Console.WriteLine("\nИгра окончена");
+
+            return WantToPlayAgain();
         }
 
         private static void PrintHeaderGames()
