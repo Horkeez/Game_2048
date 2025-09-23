@@ -9,7 +9,7 @@ namespace GeniyIdiotConsoleApp
     {
         private static string _fileName = "UsersResults.txt";
 
-        public static List<User> Users {  get; set; } = new List<User>();
+        public static List<User> Users = new List<User>();
 
         public static void SaveResultToFile()
         {
@@ -17,6 +17,8 @@ namespace GeniyIdiotConsoleApp
             var writer = new StreamWriter(_fileName, true, Encoding.UTF8);
             listStrings.ForEach(writer.WriteLine);
             writer.Close();
+
+            Users.Clear();
         }
 
         public static void AddUser(User user)
