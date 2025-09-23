@@ -7,6 +7,7 @@ namespace GeniyIdiotConsoleApp
     public class QuestionsRepository
     {
         public List<Question> Questions = new List<Question>();
+
         public static List<Question> GetAll()
         {
             var questions = new List<Question>
@@ -40,6 +41,7 @@ namespace GeniyIdiotConsoleApp
 
             return questions;
         }
+
         public static List<T> RandomGeneratorQuestions<T>(List<T> questions)
         {
             var result = questions.OrderBy(x => Guid.NewGuid()).ToList();

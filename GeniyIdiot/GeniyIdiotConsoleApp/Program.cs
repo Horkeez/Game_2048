@@ -35,15 +35,13 @@ namespace GeniyIdiotConsoleApp
             });
 
             UsersResultRepository.PrintResultUser(diagnose, userName);
-
             UsersResultRepository.AddUser(new User(userName, diagnose));
-
-            UsersResultRepository.SaveResultToFile();
+            UsersResultRepository.WriteToFile();
 
             if (UsersResultRepository.WantToViewResults())
             {
                 PrintHeaderGames();
-                var results = UsersResultRepository.GetDataFile();
+                var results = UsersResultRepository.ReadFile();
                 UsersResultRepository.Print(results);
             }
 
@@ -59,7 +57,6 @@ namespace GeniyIdiotConsoleApp
         private static bool WantToPlayAgain()
         {
             Console.Write("\nХотите сыграть еще раз? ");
-
             return GetYesNoResponse();
         }
 
