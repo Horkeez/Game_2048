@@ -15,16 +15,19 @@ namespace GeniyIdiotConsoleApp
 
         private static bool PlayOneGame()
         {
-            var userName = UsersResultRepository.GetUserName();
-            var questions = QuestionsRepository.RandomGeneratorQuestions(QuestionsRepository.GetAll());
+            var questions = QuestionsRepository.GetMixedQuestions();
             var countQuestions = questions.Count;
             var diagnose = new Diagnose(countQuestions);
             var currentNumberQuestion = 1;
 
+            Console.WriteLine("Напишите свое имя: ");
+            var userName = UsersResultRepository.GetUserName();
+            Console.WriteLine($"\nПриступим к игре! {userName}");
+
             questions.ForEach(question =>
             {
                 Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question.Description}");
-                var userAnswer = UsersResultRepository.GetValidUserResponse();
+                var userAnswer = GetValidUserResponse();
 
                 if (userAnswer == question.Answer)
                 {
@@ -34,18 +37,32 @@ namespace GeniyIdiotConsoleApp
                 currentNumberQuestion++;
             });
 
-            UsersResultRepository.PrintResultUser(diagnose, userName);
+            PrintResultUser(diagnose, userName);
             UsersResultRepository.AddUser(new User(userName, diagnose));
             UsersResultRepository.WriteToFile();
 
-            if (UsersResultRepository.WantToViewResults())
+            if (WantToViewResults())
             {
                 PrintHeaderGames();
                 var results = UsersResultRepository.ReadFile();
-                UsersResultRepository.Print(results);
+                PrintResults(results);
             }
 
             return WantToPlayAgain();
+        }
+
+        private static void PrintResults(List<string> strings)
+        {
+            foreach (var str in strings)
+            {
+                Console.WriteLine(str);
+            }
+        }
+
+        private static void PrintResultUser(Diagnose diagnose, string userName)
+        {
+            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCorrectAnswers);
+            Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
         }
 
         private static void PrintHeaderGames()
@@ -60,7 +77,34 @@ namespace GeniyIdiotConsoleApp
             return GetYesNoResponse();
         }
 
-        public static bool GetYesNoResponse()
+        private static bool WantToViewResults()
+        {
+            Console.Write("\nХотите посмотреть результаты предыдущих игр? ");
+            return Program.GetYesNoResponse();
+        }
+
+        private static int GetValidUserResponse()
+        {
+            while (true)
+            {
+                var userInput = Console.ReadLine();
+
+                try
+                {
+                    return Convert.ToInt32(userInput);
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("\nВы ввели не числовое значение, попробуйте еще раз");
+                }
+                catch (OverflowException)
+                {
+                    Console.WriteLine("\nВведенное число слишком большое, попробуйте еще раз");
+                }
+            }
+        }
+
+        private static bool GetYesNoResponse()
         {
             Console.WriteLine("Напишите 'ДА' или 'НЕТ':");
             while (true)

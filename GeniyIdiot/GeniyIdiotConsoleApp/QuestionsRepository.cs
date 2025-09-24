@@ -42,9 +42,9 @@ namespace GeniyIdiotConsoleApp
             return questions;
         }
 
-        public static List<T> RandomGeneratorQuestions<T>(List<T> questions)
+        public static List<Question> GetMixedQuestions()
         {
-            var result = questions.OrderBy(x => Guid.NewGuid()).ToList();
+            var result = GetAll().OrderBy(x => Guid.NewGuid()).ToList();
             return result;
         }
     }
