@@ -39,7 +39,7 @@ namespace GeniyIdiotConsoleApp
                 },
         };
 
-        public static void LoadQuestions()
+        public static void Load()
         {
             if (File.Exists(FileName))
             { 
@@ -67,7 +67,7 @@ namespace GeniyIdiotConsoleApp
             return null;
         }
 
-        public static void SaveQuestions()
+        public static void Save()
         {
             FileManager.Write(FileName, Questions, false);
         }
@@ -83,7 +83,7 @@ namespace GeniyIdiotConsoleApp
             if (index >= 0 && index < Questions.Count)
             {
                 Questions.RemoveAt(index);
-                SaveQuestions();
+                Save();
             }
         }
     }
