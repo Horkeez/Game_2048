@@ -10,6 +10,5 @@ namespace GeniyIdiotConsoleApp
     {
         public static string FileName { get; } = "UsersResults.txt";
         public static List<User> Users { get; set; } = new List<User>();
-
     }
 }
