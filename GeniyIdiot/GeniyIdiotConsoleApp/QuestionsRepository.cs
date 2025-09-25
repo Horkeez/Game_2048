@@ -67,5 +67,10 @@ namespace GeniyIdiotConsoleApp
             var result = Questions.OrderBy(x => Guid.NewGuid()).ToList();
             return result;
         }
+
+        public static void Delete()
+        {
+
+        }
     }
 }

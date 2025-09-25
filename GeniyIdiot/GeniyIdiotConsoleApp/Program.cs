@@ -47,7 +47,7 @@ namespace GeniyIdiotConsoleApp
             {
                 PrintHeaderGames();
                 var results = FileManager.Read(UsersResultRepository.FileName);
-                PrintResults(results);
+                PrintLines(results);
             }
 
             if (WantToAddQuestion())
@@ -69,15 +69,36 @@ namespace GeniyIdiotConsoleApp
 
                 Console.WriteLine("Вопрос добавлен!");
             }
+            if(WantToDeleteQuestion())
+            {
+                int numberQuestion;
+                var listQuestions = FileManager.Read(QuestionsRepository.FileName);
+                PrintLines(listQuestions);
+
+                Console.Write("Введите номер вопроса, который хотите удалить: ");
+                while(true)
+                {
+                    numberQuestion = GetValidUserResponse();
+                    if (numberQuestion > listQuestions.Count || numberQuestion < 1)
+                    {
+                        Console.WriteLine("Введите существующий номер вопроса! ");
+                        return false;
+                    }
+                }
+                var qustionForDelete = listQuestions[numberQuestion - 1];
+
+                QuestionsRepository.Delete(qustionForDelete);
+                
+            }
 
             return WantToPlayAgain();
         }
 
-        private static void PrintResults(List<string> strings)
+        private static void PrintLines(List<string> strings)
         {
-            foreach (var str in strings)
+            for(int i = 1; i < strings.Count; i++)
             {
-                Console.WriteLine(str);
+                Console.WriteLine($"{i}) {strings[i]}");
             }
         }
 
@@ -111,6 +132,12 @@ namespace GeniyIdiotConsoleApp
             return GetYesNoResponse();
         }
 
+        private static bool WantToDeleteQuestion()
+        {
+            Console.Write("\nХотите удалить какой-то вопрос из программы? ");
+            return GetYesNoResponse();
+        }
+ 
         private static string GetUserName()
         {
             var userName = CheckingCorrectNameEntry();
