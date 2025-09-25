@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Reflection;
 
 namespace GeniyIdiotConsoleApp
 {
@@ -47,14 +48,23 @@ namespace GeniyIdiotConsoleApp
 
                 foreach(var line in lines)
                 {
-                    var parts = line.Split('#');
-                    if (parts.Length == 2 && int.TryParse(parts[1], out int answer))
+                    var question = ParseQuestionFromString(line);
+                    if(question != null)
                     {
-                        Questions.Add(new Question { Description = parts[0], Answer = answer });
+                        Questions.Add(question);
                     }
-                        
                 }
             }    
+        }
+
+        public static Question ParseQuestionFromString(string line)
+        {
+            var parts = line.Split('#');
+            if (parts.Length == 2 && int.TryParse(parts[1], out int answer))
+            {
+                return new Question { Description = parts[0], Answer = answer };
+            }
+            return null;
         }
 
         public static void SaveQuestions()
@@ -68,9 +78,13 @@ namespace GeniyIdiotConsoleApp
             return result;
         }
 
-        public static void Delete()
+        public static void DeleteByIndex(int index)
         {
-
+            if (index >= 0 && index < Questions.Count)
+            {
+                Questions.RemoveAt(index);
+                SaveQuestions();
+            }
         }
     }
 }

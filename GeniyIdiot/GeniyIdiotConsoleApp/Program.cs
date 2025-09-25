@@ -71,24 +71,28 @@ namespace GeniyIdiotConsoleApp
             }
             if(WantToDeleteQuestion())
             {
+                QuestionsRepository.LoadQuestions();
+
                 int numberQuestion;
                 var listQuestions = FileManager.Read(QuestionsRepository.FileName);
+                Console.WriteLine("Список вопросов:");
                 PrintLines(listQuestions);
-
                 Console.Write("Введите номер вопроса, который хотите удалить: ");
+
                 while(true)
                 {
                     numberQuestion = GetValidUserResponse();
-                    if (numberQuestion > listQuestions.Count || numberQuestion < 1)
+                    if (numberQuestion > 0 && numberQuestion <= listQuestions.Count)
                     {
-                        Console.WriteLine("Введите существующий номер вопроса! ");
-                        return false;
+                        break;
                     }
+                    Console.WriteLine("Введите существующий номер вопроса! ");
                 }
-                var qustionForDelete = listQuestions[numberQuestion - 1];
 
-                QuestionsRepository.Delete(qustionForDelete);
-                
+                var stringForDelete = listQuestions[numberQuestion - 1];
+
+                QuestionsRepository.DeleteByIndex(numberQuestion - 1);
+                Console.WriteLine("Вопрос успешно удален!");
             }
 
             return WantToPlayAgain();
@@ -96,9 +100,9 @@ namespace GeniyIdiotConsoleApp
 
         private static void PrintLines(List<string> strings)
         {
-            for(int i = 1; i < strings.Count; i++)
+            for(int i = 0; i < strings.Count; i++)
             {
-                Console.WriteLine($"{i}) {strings[i]}");
+                Console.WriteLine($"{i + 1}) {strings[i]}");
             }
         }
 
