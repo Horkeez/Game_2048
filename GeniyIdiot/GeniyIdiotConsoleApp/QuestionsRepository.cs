@@ -6,7 +6,7 @@ namespace GeniyIdiotConsoleApp
 {
     public class QuestionsRepository
     {
-        public List<Question> Questions = new List<Question>();
+        private List<Question> _questions { get; set; } = new List<Question>();
 
         public static List<Question> GetAll()
         {

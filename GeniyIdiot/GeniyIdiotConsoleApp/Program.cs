@@ -80,7 +80,13 @@ namespace GeniyIdiotConsoleApp
         private static bool WantToViewResults()
         {
             Console.Write("\nХотите посмотреть результаты предыдущих игр? ");
-            return Program.GetYesNoResponse();
+            return GetYesNoResponse();
+        }
+
+        private static string GetUserName()
+        {
+            var userName = CheckingCorrectNameEntry();
+            return userName;
         }
 
         private static int GetValidUserResponse()
