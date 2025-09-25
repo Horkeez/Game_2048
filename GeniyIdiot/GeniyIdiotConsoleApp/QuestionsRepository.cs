@@ -38,7 +38,7 @@ namespace GeniyIdiotConsoleApp
                 },
         };
 
-        public static void LoadQuestions()
+        public static void Load()
         {
             if (File.Exists(FileName))
             { 
@@ -57,7 +57,7 @@ namespace GeniyIdiotConsoleApp
             }    
         }
 
-        public static void SaveQuestions()
+        public static void Save()
         {
             FileManager.Write(FileName, Questions, false);
         }

@@ -15,7 +15,7 @@ namespace GeniyIdiotConsoleApp
 
         private static bool PlayOneGame()
         {
-            QuestionsRepository.LoadQuestions();
+            QuestionsRepository.Load();
 
             var questions = QuestionsRepository.GetMixedQuestions();
             var countQuestions = questions.Count;
@@ -65,7 +65,7 @@ namespace GeniyIdiotConsoleApp
 
                 QuestionsRepository.Questions.Add(question);
 
-                QuestionsRepository.SaveQuestions();
+                QuestionsRepository.Save();
 
                 Console.WriteLine("Вопрос добавлен!");
             }
