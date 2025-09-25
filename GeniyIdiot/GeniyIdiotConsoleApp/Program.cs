@@ -21,7 +21,7 @@ namespace GeniyIdiotConsoleApp
             var currentNumberQuestion = 1;
 
             Console.WriteLine("Напишите свое имя: ");
-            var userName = UsersResultRepository.GetUserName();
+            var userName = GetUserName();
             Console.WriteLine($"\nПриступим к игре! {userName}");
 
             questions.ForEach(question =>
