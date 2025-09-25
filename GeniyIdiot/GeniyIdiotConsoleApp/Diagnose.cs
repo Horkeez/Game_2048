@@ -3,12 +3,13 @@
     public class Diagnose(int countQuestions)
     {
         public int CounterCorrectAnswers { get; set; }
+
         public string Description
         {
             get
             {
                 int percentage = GetCorrectAnswersPercentage();
-                if (percentage < 20 ) return "Кретин";
+                if (percentage < 20) return "Кретин";
                 if (percentage < 40) return "Идиот";
                 if (percentage < 60) return "Дурак";
                 if (percentage < 75) return "Нормальный";
@@ -16,16 +17,17 @@
                 return "Гений";
             }
         }
-        public override string ToString()
-        {
-            return $"{Description}";
-        }
 
         public int GetCorrectAnswersPercentage()
         {
             var percentage = (double)CounterCorrectAnswers / countQuestions * 100;
             var resultRounding = (int)Math.Round(percentage);
             return resultRounding;
+        }
+
+        public override string ToString()
+        {
+            return $"{Description}";
         }
     }
 }
