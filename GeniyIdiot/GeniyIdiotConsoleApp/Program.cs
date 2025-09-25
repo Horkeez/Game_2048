@@ -110,12 +110,6 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        public static List<Question> GetMixedQuestions()
-        {
-            var result = QuestionsRepository.Questions.OrderBy(x => Guid.NewGuid()).ToList();
-            return result;
-        }
-
         private static bool GetYesNoResponse()
         {
             Console.WriteLine("Напишите 'ДА' или 'НЕТ':");
