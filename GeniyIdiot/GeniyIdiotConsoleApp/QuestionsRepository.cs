@@ -1,18 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace GeniyIdiotConsoleApp
 {
     public class QuestionsRepository
     {
-        private static string _fileName { get; set; } = "Question.txt";
-        private List<Question> _questions { get; set; } = new List<Question>();
+        public static string FileName { get; set; } = "Question.txt";
 
-        public static List<Question> GetAll()
+        public static List<Question> Questions { get; set; } = new List<Question>()
         {
-            var questions = new List<Question>
-            {
                 new Question
                 {
                     Description = "Сколько будет два плюс два умноженное на два?",
@@ -38,14 +36,35 @@ namespace GeniyIdiotConsoleApp
                     Description = "Пять свечей горело, две потухли. Сколько свечей осталось?",
                     Answer = 2
                 },
-            };
+        };
 
-            return questions;
+        public static void LoadQuestions()
+        {
+            if (File.Exists(FileName))
+            { 
+                var lines = FileManager.Read(FileName);
+                Questions.Clear();
+
+                foreach(var line in lines)
+                {
+                    var parts = line.Split('#');
+                    if (parts.Length == 2 && int.TryParse(parts[1], out int answer))
+                    {
+                        Questions.Add(new Question { Description = parts[0], Answer = answer });
+                    }
+                        
+                }
+            }    
+        }
+
+        public static void SaveQuestions()
+        {
+            FileManager.Write(FileName, Questions, false);
         }
 
         public static List<Question> GetMixedQuestions()
         {
-            var result = GetAll().OrderBy(x => Guid.NewGuid()).ToList();
+            var result = Questions.OrderBy(x => Guid.NewGuid()).ToList();
             return result;
         }
     }

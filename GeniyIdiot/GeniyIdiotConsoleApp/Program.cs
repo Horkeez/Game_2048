@@ -15,6 +15,8 @@ namespace GeniyIdiotConsoleApp
 
         private static bool PlayOneGame()
         {
+            QuestionsRepository.LoadQuestions();
+
             var questions = QuestionsRepository.GetMixedQuestions();
             var countQuestions = questions.Count;
             var diagnose = new Diagnose(countQuestions);
@@ -39,13 +41,33 @@ namespace GeniyIdiotConsoleApp
 
             PrintResultUser(diagnose, userName);
             UsersResultRepository.Users.Add(new User(userName, diagnose));
-            FileManager.Write(UsersResultRepository.FileName, UsersResultRepository.Users);
+            FileManager.Write(UsersResultRepository.FileName, UsersResultRepository.Users, true);
 
             if (WantToViewResults())
             {
                 PrintHeaderGames();
                 var results = FileManager.Read(UsersResultRepository.FileName);
                 PrintResults(results);
+            }
+
+            if (WantToAddQuestion())
+            {
+                Console.WriteLine("Напишите вопрос:");
+                var description = CheckingCorrectNameEntry();
+                Console.WriteLine("Напишите ответ:");
+                var answer = GetValidUserResponse();
+
+                var question = new Question()
+                {
+                    Description = description,
+                    Answer = answer
+                };
+
+                QuestionsRepository.Questions.Add(question);
+
+                QuestionsRepository.SaveQuestions();
+
+                Console.WriteLine("Вопрос добавлен!");
             }
 
             return WantToPlayAgain();
@@ -80,6 +102,12 @@ namespace GeniyIdiotConsoleApp
         private static bool WantToViewResults()
         {
             Console.Write("\nХотите посмотреть результаты предыдущих игр? ");
+            return GetYesNoResponse();
+        }
+
+        private static bool WantToAddQuestion()
+        {
+            Console.Write("\nХотите добавить новый вопрос в программу? ");
             return GetYesNoResponse();
         }
 

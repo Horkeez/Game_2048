@@ -11,7 +11,7 @@ namespace GeniyIdiotConsoleApp
 
         public override string ToString()
         {
-            return $"{Description} {Answer}";
+            return $"{Description}#{Answer}";
         }
     }
 }
