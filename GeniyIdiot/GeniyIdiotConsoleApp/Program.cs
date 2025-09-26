@@ -61,24 +61,38 @@ namespace GeniyIdiotConsoleApp
 
                 Console.WriteLine("Вопрос добавлен!");
             }
-            if(WantToDeleteQuestion())
+            if (GetYesNoResponse("Хотите удалить вопрос из программы?"))
             {
                 QuestionsRepository.Load();
 
-                int numberQuestion;
-                var listQuestions = FileManager.Read(QuestionsRepository.FileName);
+                var listQuestions = QuestionsRepository.GetAll();
                 Console.WriteLine("Список вопросов:");
                 PrintLines(listQuestions);
                 Console.Write("Введите номер вопроса, который хотите удалить: ");
+                int numberQuestion;
+
+                while (true)
+                {
+                    numberQuestion = GetValidUserResponse();
+                    if (numberQuestion > 0 && numberQuestion <= listQuestions.Count)
+                    {
+                        break;
+                    }
+                    Console.WriteLine("Введите существующий номер вопроса!");
+                }
+                QuestionsRepository.DeleteByIndex(numberQuestion - 1);
+
+                Console.WriteLine("Вопрос успешно удалён!!");
+            }
 
             return GetYesNoResponse("Хотите сыграть еще раз?");
         }
 
-        private static void PrintLines(List<string> strings)
+        private static void PrintLines<T>(List<T> list)
         {
-            for(int i = 0; i < strings.Count; i++)
+            for(int i = 0; i < list.Count; i++)
             {
-                Console.WriteLine($"{i + 1}) {strings[i]}");
+                Console.WriteLine($"{i + 1}) {list[i]}");
             }
         }
 
@@ -92,24 +106,6 @@ namespace GeniyIdiotConsoleApp
         {
             Console.WriteLine("_______________________________Результаты предыдущих игр_______________________________");
             Console.WriteLine();
-        }
-
-        private static bool WantToPlayAgain()
-        {
-            Console.Write("\nХотите сыграть еще раз? ");
-            return GetYesNoResponse();
-        }
-
-        private static bool WantToViewResults()
-        {
-            Console.Write("\nХотите посмотреть результаты предыдущих игр? ");
-            return GetYesNoResponse();
-        }
-
-        private static bool WantToAddQuestion()
-        {
-            Console.Write("\nХотите добавить новый вопрос в программу? ");
-            return GetYesNoResponse();
         }
 
         private static string GetUserName()

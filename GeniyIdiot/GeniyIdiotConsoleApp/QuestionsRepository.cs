@@ -9,9 +9,12 @@ namespace GeniyIdiotConsoleApp
     public class QuestionsRepository
     {
         public static string FileName { get; set; } = "Question.txt";
+        private static List<Question> _questions { get; set; } = new List<Question>();
 
-        private static List<Question> _questions { get; set; } = new List<Question>()
+        public static List<Question> GetBase()
         {
+            var baseQuestions = new List<Question>()
+            {
                 new Question
                 {
                     Description = "Сколько будет два плюс два умноженное на два?",
@@ -37,25 +40,38 @@ namespace GeniyIdiotConsoleApp
                     Description = "Пять свечей горело, две потухли. Сколько свечей осталось?",
                     Answer = 2
                 },
-        };
+            };
+            return baseQuestions;
+        }
+
+        public static List<Question> GetAll()
+        {   
+            return _questions;
+        }
 
         public static void Load()
         {
             if (File.Exists(FileName))
-            { 
+            {
                 var lines = FileManager.Read(FileName);
                 _questions.Clear();
 
-                foreach(var line in lines)
+                foreach (var line in lines)
                 {
                     var parts = line.Split('#');
                     if (parts.Length == 2 && int.TryParse(parts[1], out int answer))
                     {
                         _questions.Add(new Question { Description = parts[0], Answer = answer });
                     }
-                        
+
                 }
-            }    
+            }
+
+            if (_questions.Count == 0)
+            {
+                _questions = GetBase();
+                Save();
+            }
         }
 
         public static void Add(string description, int answer)
