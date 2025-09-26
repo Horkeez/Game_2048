@@ -53,7 +53,7 @@ namespace GeniyIdiotConsoleApp
             if (GetYesNoResponse("Хотите добавить новый вопрос в программу?"))
             {
                 Console.WriteLine("Напишите вопрос:");
-                var description = GetcorrectStringValue();
+                var description = GetСorrectStringValue();
                 Console.WriteLine("Напишите ответ:");
                 var answer = GetValidUserResponse();
 
@@ -110,7 +110,7 @@ namespace GeniyIdiotConsoleApp
 
         private static string GetUserName()
         {
-            var userName = GetcorrectStringValue();
+            var userName = GetСorrectStringValue();
             return userName;
         }
 
@@ -156,7 +156,7 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        public static string GetcorrectStringValue()
+        public static string GetСorrectStringValue()
         {
             var inputString = Console.ReadLine();
             var flagInputString = string.IsNullOrWhiteSpace(inputString);
