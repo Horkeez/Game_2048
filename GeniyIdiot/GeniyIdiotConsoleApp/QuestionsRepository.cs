@@ -6,6 +6,7 @@ namespace GeniyIdiotConsoleApp
 {
     public class QuestionsRepository
     {
+        private static string _fileName { get; set; } = "Question.txt";
         private List<Question> _questions { get; set; } = new List<Question>();
 
         public static List<Question> GetAll()

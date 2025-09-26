@@ -38,13 +38,13 @@ namespace GeniyIdiotConsoleApp
             });
 
             PrintResultUser(diagnose, userName);
-            UsersResultRepository.AddUser(new User(userName, diagnose));
-            UsersResultRepository.WriteToFile();
+            UsersResultRepository.Users.Add(new User(userName, diagnose));
+            FileManager.Write(UsersResultRepository.FileName, UsersResultRepository.Users);
 
             if (WantToViewResults())
             {
                 PrintHeaderGames();
-                var results = UsersResultRepository.ReadFile();
+                var results = FileManager.Read(UsersResultRepository.FileName);
                 PrintResults(results);
             }
 
