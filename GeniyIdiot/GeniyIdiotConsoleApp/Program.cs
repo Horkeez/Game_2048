@@ -43,29 +43,21 @@ namespace GeniyIdiotConsoleApp
             UsersResultRepository.Users.Add(new User(userName, diagnose));
             FileManager.Write(UsersResultRepository.FileName, UsersResultRepository.Users, true);
 
-            if (WantToViewResults())
+            if (GetYesNoResponse("Хотите посмотреть результаты предыдущих игр?"))
             {
                 PrintHeaderGames();
                 var results = FileManager.Read(UsersResultRepository.FileName);
                 PrintLines(results);
             }
 
-            if (WantToAddQuestion())
+            if (GetYesNoResponse("Хотите добавить новый вопрос в программу?"))
             {
                 Console.WriteLine("Напишите вопрос:");
-                var description = CheckingCorrectNameEntry();
+                var description = GetcorrectStringValue();
                 Console.WriteLine("Напишите ответ:");
                 var answer = GetValidUserResponse();
 
-                var question = new Question()
-                {
-                    Description = description,
-                    Answer = answer
-                };
-
-                QuestionsRepository.Questions.Add(question);
-
-                QuestionsRepository.Save();
+                QuestionsRepository.Add(description, answer);
 
                 Console.WriteLine("Вопрос добавлен!");
             }
@@ -79,23 +71,7 @@ namespace GeniyIdiotConsoleApp
                 PrintLines(listQuestions);
                 Console.Write("Введите номер вопроса, который хотите удалить: ");
 
-                while(true)
-                {
-                    numberQuestion = GetValidUserResponse();
-                    if (numberQuestion > 0 && numberQuestion <= listQuestions.Count)
-                    {
-                        break;
-                    }
-                    Console.WriteLine("Введите существующий номер вопроса! ");
-                }
-
-                var stringForDelete = listQuestions[numberQuestion - 1];
-
-                QuestionsRepository.DeleteByIndex(numberQuestion - 1);
-                Console.WriteLine("Вопрос успешно удален!");
-            }
-
-            return WantToPlayAgain();
+            return GetYesNoResponse("Хотите сыграть еще раз?");
         }
 
         private static void PrintLines(List<string> strings)
@@ -136,15 +112,9 @@ namespace GeniyIdiotConsoleApp
             return GetYesNoResponse();
         }
 
-        private static bool WantToDeleteQuestion()
-        {
-            Console.Write("\nХотите удалить какой-то вопрос из программы? ");
-            return GetYesNoResponse();
-        }
- 
         private static string GetUserName()
         {
-            var userName = CheckingCorrectNameEntry();
+            var userName = GetcorrectStringValue();
             return userName;
         }
 
@@ -169,8 +139,9 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        private static bool GetYesNoResponse()
+        private static bool GetYesNoResponse(string str)
         {
+            Console.WriteLine($"\n{str}");
             Console.WriteLine("Напишите 'ДА' или 'НЕТ':");
             while (true)
             {
@@ -189,7 +160,7 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        public static string CheckingCorrectNameEntry()
+        public static string GetcorrectStringValue()
         {
             var inputString = Console.ReadLine();
             var flagInputString = string.IsNullOrWhiteSpace(inputString);

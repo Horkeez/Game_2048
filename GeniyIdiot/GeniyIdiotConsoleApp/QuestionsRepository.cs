@@ -10,7 +10,7 @@ namespace GeniyIdiotConsoleApp
     {
         public static string FileName { get; set; } = "Question.txt";
 
-        public static List<Question> Questions { get; set; } = new List<Question>()
+        private static List<Question> _questions { get; set; } = new List<Question>()
         {
                 new Question
                 {
@@ -44,37 +44,41 @@ namespace GeniyIdiotConsoleApp
             if (File.Exists(FileName))
             { 
                 var lines = FileManager.Read(FileName);
-                Questions.Clear();
+                _questions.Clear();
 
                 foreach(var line in lines)
                 {
-                    var question = ParseQuestionFromString(line);
-                    if(question != null)
+                    var parts = line.Split('#');
+                    if (parts.Length == 2 && int.TryParse(parts[1], out int answer))
                     {
-                        Questions.Add(question);
+                        _questions.Add(new Question { Description = parts[0], Answer = answer });
                     }
+                        
                 }
             }    
         }
 
-        public static Question ParseQuestionFromString(string line)
+        public static void Add(string description, int answer)
         {
-            var parts = line.Split('#');
-            if (parts.Length == 2 && int.TryParse(parts[1], out int answer))
+            var question = new Question()
             {
-                return new Question { Description = parts[0], Answer = answer };
-            }
-            return null;
+                Description = description,
+                Answer = answer
+            };
+
+            _questions.Add(question);
+
+            Save();
         }
 
         public static void Save()
         {
-            FileManager.Write(FileName, Questions, false);
+            FileManager.Write(FileName, _questions, false);
         }
 
         public static List<Question> GetMixedQuestions()
         {
-            var result = Questions.OrderBy(x => Guid.NewGuid()).ToList();
+            var result = _questions.OrderBy(x => Guid.NewGuid()).ToList();
             return result;
         }
 
