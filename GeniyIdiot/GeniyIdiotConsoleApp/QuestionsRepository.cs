@@ -84,9 +84,9 @@ namespace GeniyIdiotConsoleApp
 
         public static void DeleteByIndex(int index)
         {
-            if (index >= 0 && index < Questions.Count)
+            if (index >= 0 && index < _questions.Count)
             {
-                Questions.RemoveAt(index);
+                _questions.RemoveAt(index);
                 Save();
             }
         }
