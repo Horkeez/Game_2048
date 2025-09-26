@@ -15,7 +15,7 @@ namespace GeniyIdiotConsoleApp
 
         private static bool PlayOneGame()
         {
-            QuestionsRepository.Load();
+            QuestionsRepository.Initialize();
 
             var questions = QuestionsRepository.GetMixedQuestions();
             var countQuestions = questions.Count;
@@ -63,7 +63,7 @@ namespace GeniyIdiotConsoleApp
             }
             if (GetYesNoResponse("Хотите удалить вопрос из программы?"))
             {
-                QuestionsRepository.Load();
+                QuestionsRepository.Initialize();
 
                 var listQuestions = QuestionsRepository.GetAll();
                 Console.WriteLine("Список вопросов:");

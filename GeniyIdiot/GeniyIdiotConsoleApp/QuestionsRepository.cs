@@ -11,7 +11,7 @@ namespace GeniyIdiotConsoleApp
         public static string FileName { get; set; } = "Question.txt";
         private static List<Question> _questions { get; set; } = new List<Question>();
 
-        public static List<Question> GetBase()
+        public static List<Question> GetDefaultQuestions()
         {
             var baseQuestions = new List<Question>()
             {
@@ -66,10 +66,15 @@ namespace GeniyIdiotConsoleApp
 
                 }
             }
+        }
+
+        public static void Initialize()
+        {
+            Load();
 
             if (_questions.Count == 0)
             {
-                _questions = GetBase();
+                _questions = GetDefaultQuestions();
                 Save();
             }
         }
