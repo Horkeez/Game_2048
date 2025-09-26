@@ -43,34 +43,26 @@ namespace GeniyIdiotConsoleApp
             UsersResultRepository.Users.Add(new User(userName, diagnose));
             FileManager.Write(UsersResultRepository.FileName, UsersResultRepository.Users, true);
 
-            if (WantToViewResults())
+            if (GetYesNoResponse("Хотите посмотреть результаты предыдущих игр?"))
             {
                 PrintHeaderGames();
                 var results = FileManager.Read(UsersResultRepository.FileName);
                 PrintResults(results);
             }
 
-            if (WantToAddQuestion())
+            if (GetYesNoResponse("Хотите добавить новый вопрос в программу?"))
             {
                 Console.WriteLine("Напишите вопрос:");
-                var description = CheckingCorrectNameEntry();
+                var description = GetcorrectStringValue();
                 Console.WriteLine("Напишите ответ:");
                 var answer = GetValidUserResponse();
 
-                var question = new Question()
-                {
-                    Description = description,
-                    Answer = answer
-                };
-
-                QuestionsRepository.Questions.Add(question);
-
-                QuestionsRepository.Save();
+                QuestionsRepository.Add(description, answer);
 
                 Console.WriteLine("Вопрос добавлен!");
             }
 
-            return WantToPlayAgain();
+            return GetYesNoResponse("Хотите сыграть еще раз?");
         }
 
         private static void PrintResults(List<string> strings)
@@ -93,27 +85,9 @@ namespace GeniyIdiotConsoleApp
             Console.WriteLine();
         }
 
-        private static bool WantToPlayAgain()
-        {
-            Console.Write("\nХотите сыграть еще раз? ");
-            return GetYesNoResponse();
-        }
-
-        private static bool WantToViewResults()
-        {
-            Console.Write("\nХотите посмотреть результаты предыдущих игр? ");
-            return GetYesNoResponse();
-        }
-
-        private static bool WantToAddQuestion()
-        {
-            Console.Write("\nХотите добавить новый вопрос в программу? ");
-            return GetYesNoResponse();
-        }
-
         private static string GetUserName()
         {
-            var userName = CheckingCorrectNameEntry();
+            var userName = GetcorrectStringValue();
             return userName;
         }
 
@@ -138,8 +112,9 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        private static bool GetYesNoResponse()
+        private static bool GetYesNoResponse(string str)
         {
+            Console.WriteLine($"\n{str}");
             Console.WriteLine("Напишите 'ДА' или 'НЕТ':");
             while (true)
             {
@@ -158,7 +133,7 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        public static string CheckingCorrectNameEntry()
+        public static string GetcorrectStringValue()
         {
             var inputString = Console.ReadLine();
             var flagInputString = string.IsNullOrWhiteSpace(inputString);
