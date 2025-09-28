@@ -20,7 +20,7 @@ namespace GeniyIdiotConsoleApp
             _users.Add(user); 
         }
 
-        public static List<string> GetAll()
+        public static List<string> GetAllStrings()
         {
             return FileManager.Read(FileName);
         }
