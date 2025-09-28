@@ -103,7 +103,7 @@ namespace GeniyIdiotConsoleApp
         private static void PrintAllResults()
         {
             Console.WriteLine("\n_______________________________Результаты предыдущих игр_______________________________\n");
-            var results = FileManager.Read(UsersResultRepository.FileName);
+            var results = UsersResultRepository.GetAll();
             PrintLines(results);
         }
 

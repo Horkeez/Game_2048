@@ -19,5 +19,10 @@ namespace GeniyIdiotConsoleApp
         { 
             _users.Add(user); 
         }
+
+        public static List<string> GetAll()
+        {
+            return FileManager.Read(FileName);
+        }
     }
 }
