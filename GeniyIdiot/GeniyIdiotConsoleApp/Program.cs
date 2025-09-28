@@ -23,7 +23,7 @@ namespace GeniyIdiotConsoleApp
             var currentNumberQuestion = 1;
 
             Console.WriteLine("Напишите свое имя: ");
-            var userName = GetUserName();
+            var userName = GetСorrectStringValue();
             Console.WriteLine($"\nПриступим к игре! {userName}");
 
             questions.ForEach(question =>
@@ -40,14 +40,12 @@ namespace GeniyIdiotConsoleApp
             });
 
             PrintResultUser(diagnose, userName);
-            UsersResultRepository.Users.Add(new User(userName, diagnose));
-            FileManager.Write(UsersResultRepository.FileName, UsersResultRepository.Users, true);
+            UsersResultRepository.Add(new User(userName, diagnose));
+            UsersResultRepository.Save();
 
             if (GetYesNoResponse("Хотите посмотреть результаты предыдущих игр?"))
             {
-                PrintHeaderGames();
-                var results = FileManager.Read(UsersResultRepository.FileName);
-                PrintLines(results);
+                PrintAllResults();
             }
 
             if (GetYesNoResponse("Хотите добавить новый вопрос в программу?"))
@@ -102,16 +100,11 @@ namespace GeniyIdiotConsoleApp
             Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
         }
 
-        private static void PrintHeaderGames()
+        private static void PrintAllResults()
         {
-            Console.WriteLine("_______________________________Результаты предыдущих игр_______________________________");
-            Console.WriteLine();
-        }
-
-        private static string GetUserName()
-        {
-            var userName = GetСorrectStringValue();
-            return userName;
+            Console.WriteLine("\n_______________________________Результаты предыдущих игр_______________________________\n");
+            var results = FileManager.Read(UsersResultRepository.FileName);
+            PrintLines(results);
         }
 
         private static int GetValidUserResponse()
