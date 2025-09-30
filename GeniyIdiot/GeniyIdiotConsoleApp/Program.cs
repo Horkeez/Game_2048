@@ -15,7 +15,7 @@ namespace GeniyIdiotConsoleApp
 
         private static bool PlayOneGame()
         {
-            QuestionsRepository.Load();
+            QuestionsRepository.Initialize();
 
             var questions = QuestionsRepository.GetMixedQuestions();
             var countQuestions = questions.Count;
@@ -23,7 +23,7 @@ namespace GeniyIdiotConsoleApp
             var currentNumberQuestion = 1;
 
             Console.WriteLine("Напишите свое имя: ");
-            var userName = GetUserName();
+            var userName = GetСorrectStringValue();
             Console.WriteLine($"\nПриступим к игре! {userName}");
 
             questions.ForEach(question =>
@@ -40,20 +40,18 @@ namespace GeniyIdiotConsoleApp
             });
 
             PrintResultUser(diagnose, userName);
-            UsersResultRepository.Users.Add(new User(userName, diagnose));
-            FileManager.Write(UsersResultRepository.FileName, UsersResultRepository.Users, true);
+            UsersResultRepository.Add(new User(userName, diagnose));
+            UsersResultRepository.Save();
 
             if (GetYesNoResponse("Хотите посмотреть результаты предыдущих игр?"))
             {
-                PrintHeaderGames();
-                var results = FileManager.Read(UsersResultRepository.FileName);
-                PrintResults(results);
+                PrintAllResults();
             }
 
             if (GetYesNoResponse("Хотите добавить новый вопрос в программу?"))
             {
                 Console.WriteLine("Напишите вопрос:");
-                var description = GetcorrectStringValue();
+                var description = GetСorrectStringValue();
                 Console.WriteLine("Напишите ответ:");
                 var answer = GetValidUserResponse();
 
@@ -61,15 +59,38 @@ namespace GeniyIdiotConsoleApp
 
                 Console.WriteLine("Вопрос добавлен!");
             }
+            if (GetYesNoResponse("Хотите удалить вопрос из программы?"))
+            {
+                QuestionsRepository.Initialize();
+
+                var listQuestions = QuestionsRepository.GetAll();
+                Console.WriteLine("Список вопросов:");
+                PrintLines(listQuestions);
+                Console.Write("Введите номер вопроса, который хотите удалить: ");
+                int numberQuestion;
+
+                while (true)
+                {
+                    numberQuestion = GetValidUserResponse();
+                    if (numberQuestion > 0 && numberQuestion <= listQuestions.Count)
+                    {
+                        break;
+                    }
+                    Console.WriteLine("Введите существующий номер вопроса!");
+                }
+                QuestionsRepository.DeleteByIndex(numberQuestion - 1);
+
+                Console.WriteLine("Вопрос успешно удалён!!");
+            }
 
             return GetYesNoResponse("Хотите сыграть еще раз?");
         }
 
-        private static void PrintResults(List<string> strings)
+        private static void PrintLines<T>(List<T> list)
         {
-            foreach (var str in strings)
+            for(int i = 0; i < list.Count; i++)
             {
-                Console.WriteLine(str);
+                Console.WriteLine($"{i + 1}) {list[i]}");
             }
         }
 
@@ -79,16 +100,11 @@ namespace GeniyIdiotConsoleApp
             Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
         }
 
-        private static void PrintHeaderGames()
+        private static void PrintAllResults()
         {
-            Console.WriteLine("_______________________________Результаты предыдущих игр_______________________________");
-            Console.WriteLine();
-        }
-
-        private static string GetUserName()
-        {
-            var userName = GetcorrectStringValue();
-            return userName;
+            Console.WriteLine("\n_______________________________Результаты предыдущих игр_______________________________\n");
+            var results = UsersResultRepository.GetAllStrings();
+            PrintLines(results);
         }
 
         private static int GetValidUserResponse()
@@ -133,7 +149,7 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        public static string GetcorrectStringValue()
+        public static string GetСorrectStringValue()
         {
             var inputString = Console.ReadLine();
             var flagInputString = string.IsNullOrWhiteSpace(inputString);
