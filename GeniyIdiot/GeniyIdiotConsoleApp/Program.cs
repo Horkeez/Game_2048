@@ -28,7 +28,7 @@ namespace GeniyIdiotConsoleApp
 
             questions.ForEach(question =>
             {
-                Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question.Description}");
+                Console.WriteLine($"\nВопрос {currentNumberQuestion}: {question.Text}");
                 var userAnswer = GetValidUserResponse();
 
                 if (userAnswer == question.Answer)
@@ -107,7 +107,7 @@ namespace GeniyIdiotConsoleApp
             PrintLines(results);
         }
 
-        private static int GetValidUserResponse()
+        public static int GetValidUserResponse()
         {
             while (true)
             {

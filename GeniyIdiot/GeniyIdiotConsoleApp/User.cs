@@ -11,9 +11,9 @@ namespace GeniyIdiotConsoleApp
         public string Name { get; set; }
         public Diagnose Diagnose { get; set; }
 
-        public User(string fullName, Diagnose diagnose)
+        public User(string name, Diagnose diagnose)
         {
-            Name = fullName;
+            Name = name;
             Diagnose = diagnose;
         }
 
