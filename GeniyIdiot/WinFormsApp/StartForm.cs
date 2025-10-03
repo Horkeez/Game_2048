@@ -19,6 +19,7 @@ namespace WinFormsApp
         public StartForm()
         {
             InitializeComponent();
+            StartPosition = FormStartPosition.CenterScreen;
         }
 
         private void startGameButton_Click(object sender, EventArgs e)

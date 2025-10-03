@@ -25,6 +25,7 @@ namespace WinFormsApp
         public ActionForm(ActionType actionType)
         {
             InitializeComponent();
+            StartPosition = FormStartPosition.CenterScreen;
 
             _actionType = actionType;
 

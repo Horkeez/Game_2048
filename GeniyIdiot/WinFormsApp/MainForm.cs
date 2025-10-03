@@ -16,6 +16,8 @@ namespace WinFormsApp
         public MainForm(string userName)
         {
             InitializeComponent();
+            StartPosition = FormStartPosition.CenterScreen;
+
             _userName = userName;
         }
         private void mainForm_Load(object sender, EventArgs e)

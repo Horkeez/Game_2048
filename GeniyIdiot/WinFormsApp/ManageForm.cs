@@ -18,6 +18,7 @@ namespace WinFormsApp
         public ManageForm(User user)
         {
             InitializeComponent();
+            StartPosition = FormStartPosition.CenterScreen;
 
             _givenUser = user;
         }
