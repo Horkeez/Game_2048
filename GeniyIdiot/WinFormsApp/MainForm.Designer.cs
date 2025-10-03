@@ -1,6 +1,6 @@
 ﻿namespace WinFormsApp
 {
-    partial class mainForm
+    partial class MainForm
     {
         /// <summary>
         ///  Required designer variable.
@@ -28,31 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            gamePanel = new Panel();
             nextButton = new Button();
             questionTextLabel = new Label();
             numberQuestionLabel = new Label();
             userAnswerTextBox = new TextBox();
-            startPanel = new Panel();
-            startGameButton = new Button();
-            namePromptLabel = new Label();
-            userNameTexBox = new TextBox();
-            resultUserLabel = new Label();
-            gamePanel.SuspendLayout();
-            startPanel.SuspendLayout();
             SuspendLayout();
-            // 
-            // gamePanel
-            // 
-            gamePanel.Controls.Add(resultUserLabel);
-            gamePanel.Controls.Add(nextButton);
-            gamePanel.Controls.Add(questionTextLabel);
-            gamePanel.Controls.Add(numberQuestionLabel);
-            gamePanel.Controls.Add(userAnswerTextBox);
-            gamePanel.Location = new Point(12, 66);
-            gamePanel.Name = "gamePanel";
-            gamePanel.Size = new Size(751, 366);
-            gamePanel.TabIndex = 5;
             // 
             // nextButton
             // 
@@ -93,70 +73,20 @@
             userAnswerTextBox.Size = new Size(235, 34);
             userAnswerTextBox.TabIndex = 3;
             // 
-            // startPanel
-            // 
-            startPanel.Controls.Add(startGameButton);
-            startPanel.Controls.Add(namePromptLabel);
-            startPanel.Controls.Add(userNameTexBox);
-            startPanel.Location = new Point(12, 42);
-            startPanel.Name = "startPanel";
-            startPanel.Size = new Size(801, 462);
-            startPanel.TabIndex = 4;
-            // 
-            // startGameButton
-            // 
-            startGameButton.Font = new Font("Segoe UI", 45F, FontStyle.Bold);
-            startGameButton.Location = new Point(141, 257);
-            startGameButton.Name = "startGameButton";
-            startGameButton.Size = new Size(358, 134);
-            startGameButton.TabIndex = 1;
-            startGameButton.Text = "Старт";
-            startGameButton.UseVisualStyleBackColor = true;
-            startGameButton.Click += startGameButton_Click;
-            // 
-            // namePromptLabel
-            // 
-            namePromptLabel.AutoSize = true;
-            namePromptLabel.Font = new Font("Segoe UI", 20F);
-            namePromptLabel.Location = new Point(152, 44);
-            namePromptLabel.Name = "namePromptLabel";
-            namePromptLabel.Size = new Size(347, 46);
-            namePromptLabel.TabIndex = 5;
-            namePromptLabel.Text = "Напишите свое имя :";
-            // 
-            // userNameTexBox
-            // 
-            userNameTexBox.Font = new Font("Segoe UI", 16F);
-            userNameTexBox.Location = new Point(141, 154);
-            userNameTexBox.Name = "userNameTexBox";
-            userNameTexBox.Size = new Size(358, 43);
-            userNameTexBox.TabIndex = 4;
-            // 
-            // resultUserLabel
-            // 
-            resultUserLabel.AutoSize = true;
-            resultUserLabel.Font = new Font("Segoe UI", 12F);
-            resultUserLabel.Location = new Point(16, 109);
-            resultUserLabel.Name = "resultUserLabel";
-            resultUserLabel.Size = new Size(73, 28);
-            resultUserLabel.TabIndex = 4;
-            resultUserLabel.Text = "Итог - ";
-            // 
-            // mainForm
+            // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(830, 528);
-            Controls.Add(gamePanel);
-            Controls.Add(startPanel);
-            Name = "mainForm";
+            ClientSize = new Size(727, 412);
+            Controls.Add(nextButton);
+            Controls.Add(questionTextLabel);
+            Controls.Add(numberQuestionLabel);
+            Controls.Add(userAnswerTextBox);
+            Name = "MainForm";
             Text = "Гений Идиот";
             Load += mainForm_Load;
-            gamePanel.ResumeLayout(false);
-            gamePanel.PerformLayout();
-            startPanel.ResumeLayout(false);
-            startPanel.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -165,11 +95,5 @@
         private Label numberQuestionLabel;
         private Label questionTextLabel;
         private TextBox userAnswerTextBox;
-        private Panel startPanel;
-        private Button startGameButton;
-        private Label namePromptLabel;
-        private TextBox userNameTexBox;
-        private Panel gamePanel;
-        private Label resultUserLabel;
     }
 }

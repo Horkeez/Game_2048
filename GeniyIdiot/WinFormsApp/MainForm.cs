@@ -2,7 +2,7 @@ using GeniyIdiotConsoleApp;
 
 namespace WinFormsApp
 {
-    public partial class mainForm : Form
+    public partial class MainForm : Form
     {
         private List<Question> _questions;
         private int _currentIndexQuestion;
@@ -10,18 +10,21 @@ namespace WinFormsApp
         private User _user;
         private Diagnose _diagnose;
         private int _countQuestions;
-        private string _userName;
         private int _numberQuestion;
 
-        public mainForm()
+        public MainForm()
         {
             InitializeComponent();
-            startPanel.Visible = true;
-            gamePanel.Visible = false;
         }
         private void mainForm_Load(object sender, EventArgs e)
         {
             QuestionsRepository.Initialize();
+
+            _questions = QuestionsRepository.GetMixedQuestions();
+            _countQuestions = _questions.Count;
+            ShowNextQuestion();
+            questionTextLabel.Text = _currentQuestion.Text;
+            _diagnose = new Diagnose(_countQuestions);
         }
 
         private void ShowNextQuestion()
@@ -38,11 +41,11 @@ namespace WinFormsApp
             }
             else
             {
-                _user = new User(_userName, _diagnose);
+                _user = new User(StartForm.UserName, _diagnose);
                 questionTextLabel.Text = string.Empty;
                 numberQuestionLabel.Text = string.Empty;
                 userAnswerTextBox.Text = string.Empty;
-                resultUserLabel.Text = _user.ToString();
+                //resultUserLabel.Text = _user.ToString();           Результаты
             }
         }
 
@@ -78,28 +81,6 @@ namespace WinFormsApp
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
-
-        }
-
-        private void startGameButton_Click(object sender, EventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(userNameTexBox.Text))
-            {
-                MessageBox.Show("Пожалуйста, введите Ваше имя!", "Ошибка ввода",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            _userName = userNameTexBox.Text;
-
-            startPanel.Visible = false;
-            gamePanel.Visible = true;
-
-            _questions = QuestionsRepository.GetMixedQuestions();
-            _countQuestions = _questions.Count;
-            ShowNextQuestion();
-            resultUserLabel.Text = null;
-            questionTextLabel.Text = _currentQuestion.Text;
-            _diagnose = new Diagnose(_countQuestions);
         }
     }
 }
