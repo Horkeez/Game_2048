@@ -14,7 +14,7 @@ namespace WinFormsApp
 {
     public partial class StartForm : Form
     {
-        public static string UserName;
+        private string _userName;
 
         public StartForm()
         {
@@ -29,15 +29,12 @@ namespace WinFormsApp
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            UserName = userNameTextBox.Text;
-
-            MainForm mainForm = new MainForm();
+            _userName = userNameTextBox.Text;
 
             Hide();
 
+            MainForm mainForm = new MainForm(_userName);
             mainForm.Show();
-
-            mainForm.FormClosed += (sender, e) => Close();
         }
     }
 }

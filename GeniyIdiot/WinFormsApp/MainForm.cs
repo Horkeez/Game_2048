@@ -11,10 +11,12 @@ namespace WinFormsApp
         private Diagnose _diagnose;
         private int _countQuestions;
         private int _numberQuestion;
+        private string _userName;
 
-        public MainForm()
+        public MainForm(string userName)
         {
             InitializeComponent();
+            _userName = userName;
         }
         private void mainForm_Load(object sender, EventArgs e)
         {
@@ -41,11 +43,15 @@ namespace WinFormsApp
             }
             else
             {
-                _user = new User(StartForm.UserName, _diagnose);
+                _user = new User(_userName, _diagnose);
                 questionTextLabel.Text = string.Empty;
                 numberQuestionLabel.Text = string.Empty;
                 userAnswerTextBox.Text = string.Empty;
-                //resultUserLabel.Text = _user.ToString();           Результаты
+
+                Hide();
+
+                ManageForm manageForm = new ManageForm(_user);
+                manageForm.Show();
             }
         }
 

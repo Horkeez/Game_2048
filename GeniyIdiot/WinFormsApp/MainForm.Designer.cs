@@ -37,7 +37,7 @@
             // nextButton
             // 
             nextButton.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            nextButton.Location = new Point(158, 218);
+            nextButton.Location = new Point(230, 256);
             nextButton.Name = "nextButton";
             nextButton.Size = new Size(235, 87);
             nextButton.TabIndex = 0;
@@ -48,27 +48,27 @@
             // questionTextLabel
             // 
             questionTextLabel.AutoSize = true;
-            questionTextLabel.Font = new Font("Segoe UI", 10F);
-            questionTextLabel.Location = new Point(16, 77);
+            questionTextLabel.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            questionTextLabel.Location = new Point(12, 93);
             questionTextLabel.Name = "questionTextLabel";
-            questionTextLabel.Size = new Size(131, 23);
+            questionTextLabel.Size = new Size(140, 25);
             questionTextLabel.TabIndex = 2;
             questionTextLabel.Text = "Текст вопроса :";
             // 
             // numberQuestionLabel
             // 
             numberQuestionLabel.AutoSize = true;
-            numberQuestionLabel.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            numberQuestionLabel.Location = new Point(227, 36);
+            numberQuestionLabel.Font = new Font("Segoe UI Semibold", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            numberQuestionLabel.Location = new Point(302, 32);
             numberQuestionLabel.Name = "numberQuestionLabel";
-            numberQuestionLabel.Size = new Size(80, 28);
+            numberQuestionLabel.Size = new Size(95, 31);
             numberQuestionLabel.TabIndex = 1;
             numberQuestionLabel.Text = "Вопрос";
             // 
             // userAnswerTextBox
             // 
-            userAnswerTextBox.Font = new Font("Segoe UI", 12F);
-            userAnswerTextBox.Location = new Point(158, 156);
+            userAnswerTextBox.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            userAnswerTextBox.Location = new Point(230, 162);
             userAnswerTextBox.Name = "userAnswerTextBox";
             userAnswerTextBox.Size = new Size(235, 34);
             userAnswerTextBox.TabIndex = 3;
