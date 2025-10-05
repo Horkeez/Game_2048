@@ -20,6 +20,15 @@ namespace WinFormsApp
         {
             InitializeComponent();
             StartPosition = FormStartPosition.CenterScreen;
+            FormClosing += Closing;
+        }
+
+        public static void Closing(object sender, FormClosingEventArgs e)
+        {
+            if (e.CloseReason == CloseReason.UserClosing)
+            {
+                Application.Exit();
+            }
         }
 
         private void startGameButton_Click(object sender, EventArgs e)
@@ -37,5 +46,6 @@ namespace WinFormsApp
             MainForm mainForm = new MainForm(_userName);
             mainForm.Show();
         }
+        
     }
 }

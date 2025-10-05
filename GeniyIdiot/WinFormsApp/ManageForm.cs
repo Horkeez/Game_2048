@@ -14,11 +14,18 @@ namespace WinFormsApp
     public partial class ManageForm : Form
     {
         private User _givenUser;
+        public enum FormType
+        {
+            AddQuestionForm,
+            DeleteQuestionForm,
+            ResultsForm
+        }
 
         public ManageForm(User user)
         {
             InitializeComponent();
             StartPosition = FormStartPosition.CenterScreen;
+            FormClosing += StartForm.Closing;
 
             _givenUser = user;
         }
@@ -33,32 +40,76 @@ namespace WinFormsApp
 
         private void buttonAddQuestion_Click(object sender, EventArgs e)
         {
-            OpenActionForm(ActionType.AddQuestion);
+            OpenForm(FormType.AddQuestionForm);
         }
 
         private void buttonDeleteQuestion_Click(object sender, EventArgs e)
         {
-            OpenActionForm(ActionType.DeleteQuestion);
+            OpenForm(FormType.DeleteQuestionForm);
         }
 
         private void buttonShowResults_Click(object sender, EventArgs e)
         {
-            OpenActionForm(ActionType.ShowResults);
-        }
-
-        private void OpenActionForm(ActionType actionType)
-        {
-            var actionForm = new ActionForm(actionType);
-            Hide();
-            actionForm.ShowDialog();
-            Show();
+            OpenForm(FormType.ResultsForm);
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Close();
+            FormClosing -= StartForm.Closing;
             StartForm startForm = new StartForm();
             startForm.Show();
+            Close();
+        }
+
+        private void OpenForm(FormType formType)
+        {
+            Hide();
+            Form form = null;
+
+            switch (formType)
+            {
+                case FormType.AddQuestionForm:
+                    form = new AddQuestionForm();
+                    break;
+                case FormType.DeleteQuestionForm:
+                    form = new DeleteQuestionForm();
+                    break;
+                case FormType.ResultsForm:
+                    form = new ResultsForm();
+                    break;
+            }
+
+            if (form != null)
+            {
+                form.ShowDialog();
+            }
+
+            Show();
+        }
+
+        private void buttonExitApp_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+            "Вы действительно хотитете закрыть приложение?",
+            "Подтверждение",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+        }
+
+        public static void LoadData<T>(List<T> items, ListBox listBox)
+        {
+            listBox.Items.Clear();
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                listBox.Items.Add($"{i + 1}. {items[i].ToString()}");
+            }
         }
     }
 }

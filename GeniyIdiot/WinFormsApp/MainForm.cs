@@ -17,6 +17,7 @@ namespace WinFormsApp
         {
             InitializeComponent();
             StartPosition = FormStartPosition.CenterScreen;
+            FormClosing += StartForm.Closing;
 
             _userName = userName;
         }

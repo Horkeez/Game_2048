@@ -34,6 +34,7 @@
             label1 = new Label();
             button1 = new Button();
             labelResultUser = new Label();
+            buttonExitApp = new Button();
             SuspendLayout();
             // 
             // buttonAddQuestion
@@ -104,11 +105,23 @@
             labelResultUser.TabIndex = 5;
             labelResultUser.Text = "Результат";
             // 
+            // buttonExitApp
+            // 
+            buttonExitApp.Font = new Font("Segoe UI Semibold", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            buttonExitApp.Location = new Point(688, 382);
+            buttonExitApp.Name = "buttonExitApp";
+            buttonExitApp.Size = new Size(100, 56);
+            buttonExitApp.TabIndex = 6;
+            buttonExitApp.Text = "Выйти";
+            buttonExitApp.UseVisualStyleBackColor = true;
+            buttonExitApp.Click += buttonExitApp_Click;
+            // 
             // ManageForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(buttonExitApp);
             Controls.Add(labelResultUser);
             Controls.Add(button1);
             Controls.Add(label1);
@@ -130,5 +143,6 @@
         private Label label1;
         private Button button1;
         private Label labelResultUser;
+        private Button buttonExitApp;
     }
 }
