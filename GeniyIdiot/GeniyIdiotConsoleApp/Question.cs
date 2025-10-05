@@ -6,12 +6,12 @@ namespace GeniyIdiotConsoleApp
 {
     public class Question
     {
-        public string Description { get; set; }
+        public string Text { get; set; }
         public int Answer { get; set; }
 
         public override string ToString()
         {
-            return $"{Description}#{Answer}";
+            return $"{Text}#{Answer}";
         }
     }
 }
