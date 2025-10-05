@@ -1,3 +1,5 @@
+using GeniyIdiotCommon;
+
 namespace WinFormsApp
 {
     internal static class Program

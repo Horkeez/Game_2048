@@ -1,4 +1,4 @@
-using GeniyIdiotConsoleApp;
+using GeniyIdiotCommon;
 
 namespace WinFormsApp
 {
