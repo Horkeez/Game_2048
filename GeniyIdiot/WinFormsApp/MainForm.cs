@@ -132,12 +132,12 @@ namespace WinFormsApp
             Close();
         }
 
-        private void äîáàâèòüToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void äîáàâèòüÂîïğîñToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             OpenForm(FormType.AddQuestionForm);
         }
 
-        private void óäàëèòüToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void óäàëèòüÂîïğîñToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             OpenForm(FormType.DeleteQuestionForm);
         }
