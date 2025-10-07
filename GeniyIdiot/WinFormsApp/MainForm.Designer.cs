@@ -32,6 +32,14 @@
             questionTextLabel = new Label();
             numberQuestionLabel = new Label();
             userAnswerTextBox = new TextBox();
+            menuStrip1 = new MenuStrip();
+            менюToolStripMenuItem = new ToolStripMenuItem();
+            добавитьToolStripMenuItem = new ToolStripMenuItem();
+            удалитьToolStripMenuItem = new ToolStripMenuItem();
+            результатыToolStripMenuItem = new ToolStripMenuItem();
+            пеToolStripMenuItem = new ToolStripMenuItem();
+            выйтиToolStripMenuItem = new ToolStripMenuItem();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // nextButton
@@ -73,11 +81,64 @@
             userAnswerTextBox.Size = new Size(235, 34);
             userAnswerTextBox.TabIndex = 3;
             // 
+            // menuStrip1
+            // 
+            menuStrip1.ImageScalingSize = new Size(20, 20);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { менюToolStripMenuItem, выйтиToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(727, 28);
+            menuStrip1.TabIndex = 8;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // менюToolStripMenuItem
+            // 
+            менюToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { добавитьToolStripMenuItem, удалитьToolStripMenuItem, результатыToolStripMenuItem, пеToolStripMenuItem });
+            менюToolStripMenuItem.Name = "менюToolStripMenuItem";
+            менюToolStripMenuItem.Size = new Size(65, 24);
+            менюToolStripMenuItem.Text = "Меню";
+            // 
+            // добавитьToolStripMenuItem
+            // 
+            добавитьToolStripMenuItem.Name = "добавитьToolStripMenuItem";
+            добавитьToolStripMenuItem.Size = new Size(224, 26);
+            добавитьToolStripMenuItem.Text = "Добавить";
+            добавитьToolStripMenuItem.Click += добавитьToolStripMenuItem_Click_1;
+            // 
+            // удалитьToolStripMenuItem
+            // 
+            удалитьToolStripMenuItem.Name = "удалитьToolStripMenuItem";
+            удалитьToolStripMenuItem.Size = new Size(224, 26);
+            удалитьToolStripMenuItem.Text = "Удалить";
+            удалитьToolStripMenuItem.Click += удалитьToolStripMenuItem_Click_1;
+            // 
+            // результатыToolStripMenuItem
+            // 
+            результатыToolStripMenuItem.Name = "результатыToolStripMenuItem";
+            результатыToolStripMenuItem.Size = new Size(224, 26);
+            результатыToolStripMenuItem.Text = "Результаты";
+            результатыToolStripMenuItem.Click += результатыToolStripMenuItem_Click_1;
+            // 
+            // пеToolStripMenuItem
+            // 
+            пеToolStripMenuItem.Name = "пеToolStripMenuItem";
+            пеToolStripMenuItem.Size = new Size(224, 26);
+            пеToolStripMenuItem.Text = "Перезапустить";
+            пеToolStripMenuItem.Click += пеToolStripMenuItem_Click;
+            // 
+            // выйтиToolStripMenuItem
+            // 
+            выйтиToolStripMenuItem.Name = "выйтиToolStripMenuItem";
+            выйтиToolStripMenuItem.Size = new Size(67, 24);
+            выйтиToolStripMenuItem.Text = "Выйти";
+            выйтиToolStripMenuItem.Click += выйтиToolStripMenuItem_Click_1;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(727, 412);
+            Controls.Add(menuStrip1);
             Controls.Add(nextButton);
             Controls.Add(questionTextLabel);
             Controls.Add(numberQuestionLabel);
@@ -85,6 +146,8 @@
             Name = "MainForm";
             Text = "Гений Идиот";
             Load += mainForm_Load;
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -95,5 +158,12 @@
         private Label numberQuestionLabel;
         private Label questionTextLabel;
         private TextBox userAnswerTextBox;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem менюToolStripMenuItem;
+        private ToolStripMenuItem добавитьToolStripMenuItem;
+        private ToolStripMenuItem удалитьToolStripMenuItem;
+        private ToolStripMenuItem результатыToolStripMenuItem;
+        private ToolStripMenuItem выйтиToolStripMenuItem;
+        private ToolStripMenuItem пеToolStripMenuItem;
     }
 }

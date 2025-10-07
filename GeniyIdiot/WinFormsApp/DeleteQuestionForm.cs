@@ -22,7 +22,7 @@ namespace WinFormsApp
         private void DeleteQuestionForm_Load(object sender, EventArgs e)
         {
             QuestionsRepository.Initialize();
-            ManageForm.LoadData(QuestionsRepository.GetAll(), listBoxQuestions);
+            MainForm.LoadData(QuestionsRepository.GetAll(), listBoxQuestions);
         }
 
         private void buttonAction_Click(object sender, EventArgs e)
