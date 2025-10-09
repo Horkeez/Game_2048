@@ -26,7 +26,7 @@ namespace WinFormsApp
 
         private void ResultsForm_Load(object sender, EventArgs e)
         {
-            MainForm.LoadData(UsersResultRepository.GetAllStrings(), listBoxResults);
+            MainForm.LoadData(UsersResultRepository.GetAll(), listBoxResults);
         }
     }
 }

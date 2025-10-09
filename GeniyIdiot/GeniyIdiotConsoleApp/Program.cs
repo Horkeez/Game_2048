@@ -16,12 +16,10 @@ namespace GeniyIdiotConsoleApp
 
         private static bool PlayOneGame()
         {
-            QuestionsRepository.Initialize();
-
             var questions = QuestionsRepository.GetMixedQuestions();
             var countQuestions = questions.Count;
-            var diagnose = new Diagnose(countQuestions);
             var currentNumberQuestion = 1;
+            var countCorrectAnswers = 0;
 
             Console.WriteLine("Напишите свое имя: ");
             var userName = GetСorrectStringValue();
@@ -34,15 +32,18 @@ namespace GeniyIdiotConsoleApp
 
                 if (userAnswer == question.Answer)
                 {
-                    diagnose.CounterCorrectAnswers++;
+                    countCorrectAnswers++;
                 }
 
                 currentNumberQuestion++;
             });
 
-            PrintResultUser(diagnose, userName);
-            UsersResultRepository.Add(new User(userName, diagnose));
-            UsersResultRepository.Save();
+            var diagnose = new Diagnose(countQuestions, countCorrectAnswers);
+            var user = new User(userName, diagnose, countCorrectAnswers);
+
+            UsersResultRepository.Add(user);
+
+            PrintResultUser(user);
 
             if (GetYesNoResponse("Хотите посмотреть результаты предыдущих игр?"))
             {
@@ -62,8 +63,6 @@ namespace GeniyIdiotConsoleApp
             }
             if (GetYesNoResponse("Хотите удалить вопрос из программы?"))
             {
-                QuestionsRepository.Initialize();
-
                 var listQuestions = QuestionsRepository.GetAll();
                 Console.WriteLine("Список вопросов:");
                 PrintLines(listQuestions);
@@ -95,16 +94,16 @@ namespace GeniyIdiotConsoleApp
             }
         }
 
-        private static void PrintResultUser(Diagnose diagnose, string userName)
+        private static void PrintResultUser(User user)
         {
-            Console.WriteLine("\nКоличество правильных ответов: " + diagnose.CounterCorrectAnswers);
-            Console.WriteLine($"Ваш диагноз, {userName}: {diagnose}");
+            Console.WriteLine("\nКоличество правильных ответов: " + user.CountCorrectAnswers);
+            Console.WriteLine($"Ваш диагноз, {user.Name}: {user.Diagnose}");
         }
 
         private static void PrintAllResults()
         {
             Console.WriteLine("\n_______________________________Результаты предыдущих игр_______________________________\n");
-            var results = UsersResultRepository.GetAllStrings();
+            var results = UsersResultRepository.GetAll();
             PrintLines(results);
         }
 

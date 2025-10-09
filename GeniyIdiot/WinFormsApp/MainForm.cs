@@ -12,6 +12,7 @@ namespace WinFormsApp
         private int _countQuestions;
         private int _numberQuestion;
         private string _userName;
+        private int _countCorrectAnswers;
 
         public enum FormType
         {
@@ -30,13 +31,10 @@ namespace WinFormsApp
         }
         private void mainForm_Load(object sender, EventArgs e)
         {
-            QuestionsRepository.Initialize();
-
             _questions = QuestionsRepository.GetMixedQuestions();
             _countQuestions = _questions.Count;
             ShowNextQuestion();
             questionTextLabel.Text = _currentQuestion.Text;
-            _diagnose = new Diagnose(_countQuestions);
         }
 
         private void ShowNextQuestion()
@@ -53,14 +51,15 @@ namespace WinFormsApp
             }
             else
             {
-                _user = new User(_userName, _diagnose);
+                _diagnose = new Diagnose(_countQuestions, _countCorrectAnswers);
+                _user = new User(_userName, _diagnose, _countCorrectAnswers);
+                UsersResultRepository.Add(_user);
                 questionTextLabel.Text = string.Empty;
                 numberQuestionLabel.Text = string.Empty;
                 userAnswerTextBox.Text = string.Empty;
 
-                MessageBox.Show($"{_user.ToString()}, спасибо за игру!", "Игра окончена",
+                MessageBox.Show($"{_user.ToString()}", "Игра окончена",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
-
             }
         }
 
@@ -71,7 +70,7 @@ namespace WinFormsApp
             {
                 if (Convert.ToInt32(userAnswer) == _currentQuestion.Answer)
                 {
-                    _diagnose.CounterCorrectAnswers++;
+                    _countCorrectAnswers++;
                 }
                 ShowNextQuestion();
             }

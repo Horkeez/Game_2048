@@ -1,9 +1,7 @@
 ﻿namespace GeniyIdiotCommon
 {
-    public class Diagnose(int countQuestions)
+    public class Diagnose(int countQuestions, int countCorrectAnswers)
     {
-        public int CounterCorrectAnswers { get; set; }
-
         public string Description
         {
             get
@@ -20,14 +18,13 @@
 
         public int GetCorrectAnswersPercentage()
         {
-            var percentage = (double)CounterCorrectAnswers / countQuestions * 100;
+            var percentage = (double)countCorrectAnswers / countQuestions * 100;
             var resultRounding = (int)Math.Round(percentage);
             return resultRounding;
         }
-
         public override string ToString()
         {
-            return $"{Description}";
+            return Description;
         }
     }
 }

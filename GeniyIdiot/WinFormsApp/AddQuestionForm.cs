@@ -21,7 +21,7 @@ namespace WinFormsApp
 
         private void AddQuestionFormcs_Load(object sender, EventArgs e)
         {
-            QuestionsRepository.Initialize();
+            QuestionsRepository.GetAll();
 
         }
 

@@ -10,16 +10,18 @@ namespace GeniyIdiotCommon
     {
         public string Name { get; set; }
         public Diagnose Diagnose { get; set; }
+        public int CountCorrectAnswers { get; set; }
 
-        public User(string name, Diagnose diagnose)
+        public User(string name, Diagnose diagnose, int countCorrectAnswers)
         {
             Name = name;
             Diagnose = diagnose;
+            CountCorrectAnswers = countCorrectAnswers;
         }
-
+        
         public override string ToString()
         {
-            return $"{Name}: кол-во правильных ответов - {Diagnose.CounterCorrectAnswers} | ДИАГНОЗ - {Diagnose}";
+            return $"{Name}, диагноз - {Diagnose}, Правильных ответов: {CountCorrectAnswers}";
         }
     }
 }
