@@ -102,15 +102,15 @@
             // 
             добавитьToolStripMenuItem.Name = "добавитьToolStripMenuItem";
             добавитьToolStripMenuItem.Size = new Size(224, 26);
-            добавитьToolStripMenuItem.Text = "Добавить";
-            добавитьToolStripMenuItem.Click += добавитьToolStripMenuItem_Click_1;
+            добавитьToolStripMenuItem.Text = "Добавить вопрос";
+            добавитьToolStripMenuItem.Click += добавитьВопросToolStripMenuItem_Click_1;
             // 
             // удалитьToolStripMenuItem
             // 
             удалитьToolStripMenuItem.Name = "удалитьToolStripMenuItem";
             удалитьToolStripMenuItem.Size = new Size(224, 26);
-            удалитьToolStripMenuItem.Text = "Удалить";
-            удалитьToolStripMenuItem.Click += удалитьToolStripMenuItem_Click_1;
+            удалитьToolStripMenuItem.Text = "Удалить вопрос";
+            удалитьToolStripMenuItem.Click += удалитьВопросToolStripMenuItem_Click_1;
             // 
             // результатыToolStripMenuItem
             // 
