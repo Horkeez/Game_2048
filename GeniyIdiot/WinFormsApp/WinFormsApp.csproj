@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\GeniyIdiotConsoleApp\GeniyIdiotConsoleApp.csproj" />
+    <ProjectReference Include="..\GeniyIdiotCommon\GeniyIdiotCommon.csproj" />
   </ItemGroup>
 
   <ItemGroup>

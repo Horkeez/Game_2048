@@ -1,5 +1,4 @@
-﻿using GeniyIdiotConsoleApp;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -9,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using GeniyIdiotCommon;
 
 namespace WinFormsApp
 {
@@ -20,6 +20,15 @@ namespace WinFormsApp
         {
             InitializeComponent();
             StartPosition = FormStartPosition.CenterScreen;
+            FormClosing += Closing;
+        }
+
+        public static void Closing(object sender, FormClosingEventArgs e)
+        {
+            if (e.CloseReason == CloseReason.UserClosing)
+            {
+                Application.Exit();
+            }
         }
 
         private void startGameButton_Click(object sender, EventArgs e)
@@ -37,5 +46,6 @@ namespace WinFormsApp
             MainForm mainForm = new MainForm(_userName);
             mainForm.Show();
         }
+        
     }
 }

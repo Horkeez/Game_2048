@@ -1,4 +1,4 @@
-using GeniyIdiotConsoleApp;
+using GeniyIdiotCommon;
 
 namespace WinFormsApp
 {
@@ -13,10 +13,18 @@ namespace WinFormsApp
         private int _numberQuestion;
         private string _userName;
 
+        public enum FormType
+        {
+            AddQuestionForm,
+            DeleteQuestionForm,
+            ResultsForm
+        }
+
         public MainForm(string userName)
         {
             InitializeComponent();
             StartPosition = FormStartPosition.CenterScreen;
+            FormClosing += StartForm.Closing;
 
             _userName = userName;
         }
@@ -50,10 +58,9 @@ namespace WinFormsApp
                 numberQuestionLabel.Text = string.Empty;
                 userAnswerTextBox.Text = string.Empty;
 
-                Hide();
+                MessageBox.Show($"{_user.ToString()}, спасибо за игру!", "Игра окончена",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                ManageForm manageForm = new ManageForm(_user);
-                manageForm.Show();
             }
         }
 
@@ -88,6 +95,80 @@ namespace WinFormsApp
                 MessageBox.Show("Вы ввели слишком большое число", "Ошибка ввода",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
+            }
+        }
+
+        private void OpenForm(FormType formType)
+        {
+            Hide();
+            Form form = null;
+
+            switch (formType)
+            {
+                case FormType.AddQuestionForm:
+                    form = new AddQuestionForm();
+                    break;
+                case FormType.DeleteQuestionForm:
+                    form = new DeleteQuestionForm();
+                    break;
+                case FormType.ResultsForm:
+                    form = new ResultsForm();
+                    break;
+            }
+
+            if (form != null)
+            {
+                form.ShowDialog();
+            }
+
+            Show();
+        }
+
+        private void пеToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormClosing -= StartForm.Closing;
+            StartForm startForm = new StartForm();
+            startForm.Show();
+            Close();
+        }
+
+        private void добавитьToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            OpenForm(FormType.AddQuestionForm);
+        }
+
+        private void удалитьToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            OpenForm(FormType.DeleteQuestionForm);
+        }
+
+        private void результатыToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            OpenForm(FormType.ResultsForm);
+        }
+
+        private void выйтиToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+            "Вы действительно хотитете закрыть приложение?",
+            "Подтверждение",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+        }
+
+        public static void LoadData<T>(List<T> items, ListBox listBox)
+        {
+            listBox.Items.Clear();
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                listBox.Items.Add($"{i + 1}. {items[i].ToString()}");
             }
         }
     }
