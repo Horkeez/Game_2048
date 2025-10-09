@@ -11,7 +11,8 @@ namespace GeniyIdiotCommon
 
         public override string ToString()
         {
-            return $"{Text}#{Answer}";
+            return Text;
         }
+
     }
 }

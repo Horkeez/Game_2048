@@ -21,7 +21,7 @@ namespace WinFormsApp
 
         private void DeleteQuestionForm_Load(object sender, EventArgs e)
         {
-            QuestionsRepository.Initialize();
+            QuestionsRepository.GetAll();
             MainForm.LoadData(QuestionsRepository.GetAll(), listBoxQuestions);
         }
 
