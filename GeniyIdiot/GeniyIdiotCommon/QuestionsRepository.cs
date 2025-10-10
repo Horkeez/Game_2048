@@ -23,8 +23,13 @@ namespace GeniyIdiotCommon
 
         public static List<Question> GetAll()
         {
+
             var fileData = FileManager.Get(FileName);
             var questions = JsonConvert.DeserializeObject<List<Question>>(fileData);
+            if (questions == null || questions.Count == 0)
+            {
+                Save(GetDefaultQuestions());
+            }
             return questions ?? GetDefaultQuestions();
         }
 
