@@ -101,8 +101,8 @@
             Controls.Add(buttonBack);
             Controls.Add(buttonAction);
             Name = "AllQuestionForm";
-            Text = "DeleteQuestionForm";
-            Load += DeleteQuestionForm_Load;
+            Text = "AllQuestionForm";
+            Load += AllQuestionForm_Load;
             ((System.ComponentModel.ISupportInitialize)questionsDataGridView).EndInit();
             ResumeLayout(false);
         }

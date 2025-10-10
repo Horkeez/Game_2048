@@ -32,13 +32,6 @@ namespace WinFormsApp
         private void mainForm_Load(object sender, EventArgs e)
         {
             _questions = QuestionsRepository.GetMixedQuestions();
-
-            if(_questions.Count == 0)
-            {
-                _questions = QuestionsRepository.GetAll();
-                _questions = QuestionsRepository.GetMixedQuestions();
-            }
-
             _countQuestions = _questions.Count;
             ShowNextQuestion();
             questionTextLabel.Text = _currentQuestion.Text;

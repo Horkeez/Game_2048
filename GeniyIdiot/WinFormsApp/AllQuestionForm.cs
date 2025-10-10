@@ -19,21 +19,26 @@ namespace WinFormsApp
             StartPosition = FormStartPosition.CenterScreen;
         }
 
-        private void DeleteQuestionForm_Load(object sender, EventArgs e)
+        private void AllQuestionForm_Load(object sender, EventArgs e)
         {
-            questionsDataGridView.Rows.Clear();
+            RefreshQuestionsTable();
+        }
+
+        private void RefreshQuestionsTable()
+        {
             var questions = QuestionsRepository.GetAll();
 
             if (questions.Count == 0)
             {
-                questionsDataGridView.Rows.Clear();
+                QuestionsRepository.Save(QuestionsRepository.GetDefaultQuestions());
                 questions = QuestionsRepository.GetAll();
+                MessageBox.Show("Загружены базовые вопросы.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
+            questionsDataGridView.Rows.Clear();
             for (int i = 0; i < questions.Count; i++)
             {
-                questionsDataGridView.Rows.Add(i + 1,
-                questions[i].Text, questions[i].Answer);
+                questionsDataGridView.Rows.Add(i + 1, questions[i].Text, questions[i].Answer);
             }
         }
 
@@ -52,12 +57,17 @@ namespace WinFormsApp
                 }
 
                 MessageBox.Show("Вопрос успешно удален!", "Успех",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (questionsDataGridView.Rows.Count <= 1)
+                {
+                    RefreshQuestionsTable();
+                }
             }
             catch
             {
                 MessageBox.Show("Выберите вопрос для удаления!", "Ошибка",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
