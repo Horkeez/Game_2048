@@ -70,6 +70,8 @@
             questionsDataGridView.RowHeadersWidth = 51;
             questionsDataGridView.Size = new Size(740, 356);
             questionsDataGridView.TabIndex = 11;
+            questionsDataGridView.MultiSelect = false;
+            questionsDataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             // 
             // Column3
             // 
