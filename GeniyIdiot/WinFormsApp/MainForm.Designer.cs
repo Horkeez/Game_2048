@@ -109,7 +109,7 @@
             // 
             удалитьToolStripMenuItem.Name = "удалитьToolStripMenuItem";
             удалитьToolStripMenuItem.Size = new Size(224, 26);
-            удалитьToolStripMenuItem.Text = "Удалить вопрос";
+            удалитьToolStripMenuItem.Text = "Все вопросы";
             удалитьToolStripMenuItem.Click += удалитьВопросToolStripMenuItem_Click_1;
             // 
             // результатыToolStripMenuItem

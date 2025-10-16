@@ -17,7 +17,7 @@ namespace WinFormsApp
         public enum FormType
         {
             AddQuestionForm,
-            DeleteQuestionForm,
+            AllQuestionForm,
             ResultsForm
         }
 
@@ -107,8 +107,8 @@ namespace WinFormsApp
                 case FormType.AddQuestionForm:
                     form = new AddQuestionForm();
                     break;
-                case FormType.DeleteQuestionForm:
-                    form = new DeleteQuestionForm();
+                case FormType.AllQuestionForm:
+                    form = new AllQuestionForm();
                     break;
                 case FormType.ResultsForm:
                     form = new ResultsForm();
@@ -138,7 +138,7 @@ namespace WinFormsApp
 
         private void óäàëèòüÂîïðîñToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-            OpenForm(FormType.DeleteQuestionForm);
+            OpenForm(FormType.AllQuestionForm);
         }
 
         private void ðåçóëüòàòûToolStripMenuItem_Click_1(object sender, EventArgs e)
