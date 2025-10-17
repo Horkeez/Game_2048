@@ -30,13 +30,19 @@
         {
             labelScoreName = new Label();
             labelScore = new Label();
+            menuStrip1 = new MenuStrip();
+            менюToolStripMenuItem = new ToolStripMenuItem();
+            пToolStripMenuItem = new ToolStripMenuItem();
+            перезапуститьToolStripMenuItem = new ToolStripMenuItem();
+            выйтиToolStripMenuItem = new ToolStripMenuItem();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // labelScoreName
             // 
             labelScoreName.AutoSize = true;
             labelScoreName.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            labelScoreName.Location = new Point(22, 26);
+            labelScoreName.Location = new Point(268, 26);
             labelScoreName.Name = "labelScoreName";
             labelScoreName.Size = new Size(67, 28);
             labelScoreName.TabIndex = 0;
@@ -46,11 +52,47 @@
             // 
             labelScore.AutoSize = true;
             labelScore.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            labelScore.Location = new Point(95, 26);
+            labelScore.Location = new Point(329, 26);
             labelScore.Name = "labelScore";
             labelScore.Size = new Size(24, 28);
             labelScore.TabIndex = 1;
             labelScore.Text = "0";
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.ImageScalingSize = new Size(20, 20);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { менюToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(435, 28);
+            menuStrip1.TabIndex = 2;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // менюToolStripMenuItem
+            // 
+            менюToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { пToolStripMenuItem, перезапуститьToolStripMenuItem, выйтиToolStripMenuItem });
+            менюToolStripMenuItem.Name = "менюToolStripMenuItem";
+            менюToolStripMenuItem.Size = new Size(65, 24);
+            менюToolStripMenuItem.Text = "Меню";
+            // 
+            // пToolStripMenuItem
+            // 
+            пToolStripMenuItem.Name = "пToolStripMenuItem";
+            пToolStripMenuItem.Size = new Size(224, 26);
+            пToolStripMenuItem.Text = "Правила игры";
+            пToolStripMenuItem.Click += this.пToolStripMenuItem_Click;
+            // 
+            // перезапуститьToolStripMenuItem
+            // 
+            перезапуститьToolStripMenuItem.Name = "перезапуститьToolStripMenuItem";
+            перезапуститьToolStripMenuItem.Size = new Size(224, 26);
+            перезапуститьToolStripMenuItem.Text = "Начать заново";
+            // 
+            // выйтиToolStripMenuItem
+            // 
+            выйтиToolStripMenuItem.Name = "выйтиToolStripMenuItem";
+            выйтиToolStripMenuItem.Size = new Size(224, 26);
+            выйтиToolStripMenuItem.Text = "Выйти";
             // 
             // MainForm
             // 
@@ -59,10 +101,14 @@
             ClientSize = new Size(435, 490);
             Controls.Add(labelScore);
             Controls.Add(labelScoreName);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
             Name = "MainForm";
             Text = "2048";
             Load += Form1_Load;
             KeyDown += MainForm_KeyDown;
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -71,5 +117,10 @@
 
         private Label labelScoreName;
         private Label labelScore;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem менюToolStripMenuItem;
+        private ToolStripMenuItem пToolStripMenuItem;
+        private ToolStripMenuItem перезапуститьToolStripMenuItem;
+        private ToolStripMenuItem выйтиToolStripMenuItem;
     }
 }

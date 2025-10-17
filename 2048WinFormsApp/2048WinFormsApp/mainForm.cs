@@ -67,7 +67,7 @@ namespace _2048WinFormsApp
             }
             else
             {
-                //конец игры
+                MessageBox.Show($"Конец игры!\n Ваш результат: {score}");
             }
         }
         private Label CreateLabel(int indexRow, int indexColum)
