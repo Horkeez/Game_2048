@@ -32,7 +32,7 @@
             labelScore = new Label();
             menuStrip1 = new MenuStrip();
             менюToolStripMenuItem = new ToolStripMenuItem();
-            пToolStripMenuItem = new ToolStripMenuItem();
+            правилаToolStripMenuItem = new ToolStripMenuItem();
             перезапуститьToolStripMenuItem = new ToolStripMenuItem();
             выйтиToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
@@ -70,29 +70,31 @@
             // 
             // менюToolStripMenuItem
             // 
-            менюToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { пToolStripMenuItem, перезапуститьToolStripMenuItem, выйтиToolStripMenuItem });
+            менюToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { правилаToolStripMenuItem, перезапуститьToolStripMenuItem, выйтиToolStripMenuItem });
             менюToolStripMenuItem.Name = "менюToolStripMenuItem";
             менюToolStripMenuItem.Size = new Size(65, 24);
             менюToolStripMenuItem.Text = "Меню";
             // 
-            // пToolStripMenuItem
+            // правилаToolStripMenuItem
             // 
-            пToolStripMenuItem.Name = "пToolStripMenuItem";
-            пToolStripMenuItem.Size = new Size(224, 26);
-            пToolStripMenuItem.Text = "Правила игры";
-            пToolStripMenuItem.Click += this.пToolStripMenuItem_Click;
+            правилаToolStripMenuItem.Name = "правилаToolStripMenuItem";
+            правилаToolStripMenuItem.Size = new Size(224, 26);
+            правилаToolStripMenuItem.Text = "Правила игры";
+            правилаToolStripMenuItem.Click += RulesToolStripMenuItem_Click;
             // 
             // перезапуститьToolStripMenuItem
             // 
             перезапуститьToolStripMenuItem.Name = "перезапуститьToolStripMenuItem";
             перезапуститьToolStripMenuItem.Size = new Size(224, 26);
             перезапуститьToolStripMenuItem.Text = "Начать заново";
+            перезапуститьToolStripMenuItem.Click += RestartToolStripMenuItem_Click;
             // 
             // выйтиToolStripMenuItem
             // 
             выйтиToolStripMenuItem.Name = "выйтиToolStripMenuItem";
             выйтиToolStripMenuItem.Size = new Size(224, 26);
             выйтиToolStripMenuItem.Text = "Выйти";
+            выйтиToolStripMenuItem.Click += ExitToolStripMenuItem_Click;
             // 
             // MainForm
             // 
@@ -119,7 +121,7 @@
         private Label labelScore;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem менюToolStripMenuItem;
-        private ToolStripMenuItem пToolStripMenuItem;
+        private ToolStripMenuItem правилаToolStripMenuItem;
         private ToolStripMenuItem перезапуститьToolStripMenuItem;
         private ToolStripMenuItem выйтиToolStripMenuItem;
     }

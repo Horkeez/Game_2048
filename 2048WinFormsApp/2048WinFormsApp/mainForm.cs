@@ -13,28 +13,28 @@ namespace _2048WinFormsApp
         public MainForm()
         {
             InitializeComponent();
+            StartPosition = FormStartPosition.CenterScreen;
         }
-
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            InitMap();  
+            InitMap();
             GenerateNumber();
             ShowScore();
         }
 
         private void ShowScore()
         {
-            labelScore.Text = score.ToString(); 
+            labelScore.Text = score.ToString();
         }
-    
+
         private void InitMap()
         {
             labelsMap = new Label[mapSize, mapSize];
-            
-            for(int i = 0; i < mapSize;  i++)
+
+            for (int i = 0; i < mapSize; i++)
             {
-                for(int j = 0; j < mapSize; j++)
+                for (int j = 0; j < mapSize; j++)
                 {
                     var newLabel = CreateLabel(i, j);
                     Controls.Add(newLabel);
@@ -89,15 +89,15 @@ namespace _2048WinFormsApp
 
         private void MainForm_KeyDown(object sender, KeyEventArgs e)
         {
-            if(e.KeyCode == Keys.Right)
+            if (e.KeyCode == Keys.Right)
             {
-                for(int i = 0; i < mapSize; i++)
+                for (int i = 0; i < mapSize; i++)
                 {
                     for (int j = mapSize - 1; j >= 0; j--)
                     {
                         if (labelsMap[i, j].Text != string.Empty)
                         {
-                            for(int k = j - 1; k >= 0; k--)
+                            for (int k = j - 1; k >= 0; k--)
                             {
                                 if (labelsMap[i, k].Text != string.Empty)
                                 {
@@ -274,6 +274,21 @@ namespace _2048WinFormsApp
 
             GenerateNumber();
             ShowScore();
+        }
+
+        private void RestartToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Application.Restart();
+        }
+
+        private void ExitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void RulesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Ќажимай на стрелки и набери как можно больше очков !");
         }
     }
 }
