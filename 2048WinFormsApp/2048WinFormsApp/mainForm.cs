@@ -59,10 +59,19 @@ namespace _2048WinFormsApp
 
             if (emptyCells.Count > 0)
             {
+                int randomNumber;
+                int rand = new Random().Next(1, 101);
                 int randomIndex = random.Next(emptyCells.Count);
                 var (row, column) = emptyCells[randomIndex];
 
-                int randomNumber = new Random().Next(1, 3) * 2;
+                if(rand >= 75)
+                {
+                    randomNumber = 2;
+                }
+                else
+                {
+                    randomNumber = 4;
+                }
                 labelsMap[row, column].Text = randomNumber.ToString();
             }
             else
