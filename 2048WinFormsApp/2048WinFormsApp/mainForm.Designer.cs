@@ -64,7 +64,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { менюToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(452, 28);
+            menuStrip1.Size = new Size(443, 28);
             menuStrip1.TabIndex = 2;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -100,7 +100,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(452, 509);
+            ClientSize = new Size(443, 501);
             Controls.Add(labelScore);
             Controls.Add(labelScoreName);
             Controls.Add(menuStrip1);
