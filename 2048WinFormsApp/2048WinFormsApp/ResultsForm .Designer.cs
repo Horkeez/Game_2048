@@ -58,7 +58,6 @@
             ResultDataGridView.RowHeadersWidth = 51;
             ResultDataGridView.Size = new Size(303, 334);
             ResultDataGridView.TabIndex = 1;
-            ResultDataGridView.UseWaitCursor = true;
             ResultDataGridView.CellContentClick += ResultDataGridView_CellContentClick;
             // 
             // Column1
