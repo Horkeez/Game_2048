@@ -42,7 +42,7 @@
             // 
             labelScoreName.AutoSize = true;
             labelScoreName.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            labelScoreName.Location = new Point(268, 26);
+            labelScoreName.Location = new Point(255, 40);
             labelScoreName.Name = "labelScoreName";
             labelScoreName.Size = new Size(67, 28);
             labelScoreName.TabIndex = 0;
@@ -52,7 +52,7 @@
             // 
             labelScore.AutoSize = true;
             labelScore.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            labelScore.Location = new Point(329, 26);
+            labelScore.Location = new Point(328, 40);
             labelScore.Name = "labelScore";
             labelScore.Size = new Size(24, 28);
             labelScore.TabIndex = 1;
@@ -64,7 +64,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { менюToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(435, 28);
+            menuStrip1.Size = new Size(452, 28);
             menuStrip1.TabIndex = 2;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -78,21 +78,21 @@
             // правилаToolStripMenuItem
             // 
             правилаToolStripMenuItem.Name = "правилаToolStripMenuItem";
-            правилаToolStripMenuItem.Size = new Size(224, 26);
+            правилаToolStripMenuItem.Size = new Size(195, 26);
             правилаToolStripMenuItem.Text = "Правила игры";
             правилаToolStripMenuItem.Click += RulesToolStripMenuItem_Click;
             // 
             // перезапуститьToolStripMenuItem
             // 
             перезапуститьToolStripMenuItem.Name = "перезапуститьToolStripMenuItem";
-            перезапуститьToolStripMenuItem.Size = new Size(224, 26);
+            перезапуститьToolStripMenuItem.Size = new Size(195, 26);
             перезапуститьToolStripMenuItem.Text = "Начать заново";
             перезапуститьToolStripMenuItem.Click += RestartToolStripMenuItem_Click;
             // 
             // выйтиToolStripMenuItem
             // 
             выйтиToolStripMenuItem.Name = "выйтиToolStripMenuItem";
-            выйтиToolStripMenuItem.Size = new Size(224, 26);
+            выйтиToolStripMenuItem.Size = new Size(195, 26);
             выйтиToolStripMenuItem.Text = "Выйти";
             выйтиToolStripMenuItem.Click += ExitToolStripMenuItem_Click;
             // 
@@ -100,7 +100,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(435, 490);
+            ClientSize = new Size(452, 509);
             Controls.Add(labelScore);
             Controls.Add(labelScoreName);
             Controls.Add(menuStrip1);
