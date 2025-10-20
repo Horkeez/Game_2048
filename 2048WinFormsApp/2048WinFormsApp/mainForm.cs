@@ -1,8 +1,15 @@
 namespace _2048WinFormsApp
 {
+    public enum BoardSize
+    {
+        Small = 4,
+        Medium = 5,
+        Large = 6
+    }
+
     public partial class MainForm : Form
     {
-        private const int mapSize = 4;
+        private BoardSize currentBoardSize;
         private Label[,] labelsMap;
         private int startPositionLabelX = 25;
         private int startPositionLabelY = 85;
@@ -12,15 +19,26 @@ namespace _2048WinFormsApp
         private int bestScore = 0;
         private string userName;
 
-        public MainForm(string name)
+        private readonly Dictionary<BoardSize, (int labelSize, int formWidth, int formHeight)> boardSizeSettings =
+            new Dictionary<BoardSize, (int labelSize, int formWidth, int formHeight)>()
+        {
+            { BoardSize.Small, (90, 450, 550) },
+            { BoardSize.Medium, (75, 480, 580) },
+            { BoardSize.Large, (65, 520, 620) }
+        };
+
+        public MainForm(string name, BoardSize boardSize)
         {
             InitializeComponent();
             StartPosition = FormStartPosition.CenterScreen;
             userName = name;
+            currentBoardSize = boardSize;
+            FormClosing += MainForm_FormClosing;
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            ApplyBoardSizeSettings();
             InitMap();
             GenerateNumber();
             ShowScore();
@@ -62,8 +80,15 @@ namespace _2048WinFormsApp
             labelScore.Text = score.ToString();
         }
 
+        private void ApplyBoardSizeSettings()
+        {
+            var settings = boardSizeSettings[currentBoardSize];
+            this.ClientSize = new Size(settings.formWidth, settings.formHeight);
+        }
+
         private void InitMap()
         {
+            int mapSize = (int)currentBoardSize;
             labelsMap = new Label[mapSize, mapSize];
 
             for (int i = 0; i < mapSize; i++)
@@ -79,6 +104,7 @@ namespace _2048WinFormsApp
 
         private void GenerateNumber()
         {
+            int mapSize = (int)currentBoardSize;
             List<(int row, int column)> emptyCells = new List<(int row, int column)>();
             for (int i = 0; i < mapSize; i++)
             {
@@ -112,6 +138,7 @@ namespace _2048WinFormsApp
 
         private bool Win()
         {
+            int mapSize = (int)currentBoardSize;
             for (int i = 0; i < mapSize; i++)
             {
                 for (int j = 0; j < mapSize; j++)
@@ -127,6 +154,7 @@ namespace _2048WinFormsApp
 
         private bool EndGame()
         {
+            int mapSize = (int)currentBoardSize;
             for (int i = 0; i < mapSize; i++)
             {
                 for (int j = 0; j < mapSize; j++)
@@ -166,16 +194,17 @@ namespace _2048WinFormsApp
         private Label CreateLabel(int indexRow, int indexColum)
         {
             var label = new Label();
+            int labelSize = boardSizeSettings[currentBoardSize].labelSize;
 
             label.BackColor = SystemColors.ButtonShadow;
             label.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
             label.Name = "0";
-            label.Size = new Size(90, 90);
+            label.Size = new Size(labelSize, labelSize);
             label.TabIndex = 0;
             label.TextAlign = ContentAlignment.MiddleCenter;
             label.Text = string.Empty;
-            int x = startPositionLabelX + indexColum * (startPositionLabelY + distanseLabel);
-            int y = startPositionLabelY + indexRow * (startPositionLabelY + distanseLabel);
+            int x = startPositionLabelX + indexColum * (labelSize + distanseLabel);
+            int y = startPositionLabelY + indexRow * (labelSize + distanseLabel);
             label.Location = new Point(x, y);
             return label;
         }
@@ -223,6 +252,7 @@ namespace _2048WinFormsApp
 
         private bool PressButtonRight()
         {
+            int mapSize = (int)currentBoardSize;
             for (int i = 0; i < mapSize; i++)
             {
                 for (int j = mapSize - 1; j >= 0; j--)
@@ -271,6 +301,7 @@ namespace _2048WinFormsApp
 
         private bool PressButtonLeft()
         {
+            int mapSize = (int)currentBoardSize;
             for (int i = 0; i < mapSize; i++)
             {
                 for (int j = 0; j < mapSize; j++)
@@ -319,6 +350,7 @@ namespace _2048WinFormsApp
 
         private bool PressButtonUp()
         {
+            int mapSize = (int)currentBoardSize;
             for (int j = 0; j < mapSize; j++)
             {
                 for (int i = 0; i < mapSize; i++)
@@ -367,6 +399,7 @@ namespace _2048WinFormsApp
 
         private bool PressButtonDown()
         {
+            int mapSize = (int)currentBoardSize;
             for (int j = 0; j < mapSize; j++)
             {
                 for (int i = mapSize - 1; i >= 0; i--)
@@ -411,6 +444,11 @@ namespace _2048WinFormsApp
             }
 
             return true;
+        }
+
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Application.Exit();
         }
 
         private void RestartToolStripMenuItem_Click(object sender, EventArgs e)
