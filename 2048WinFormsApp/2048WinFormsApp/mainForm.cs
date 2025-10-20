@@ -76,7 +76,7 @@ namespace _2048WinFormsApp
             }
             else
             {
-                MessageBox.Show($"Конец игры!\n Ваш результат: {score}");
+                MessageBox.Show($"ГЉГ®Г­ГҐГ¶ ГЁГЈГ°Г»!\n Г‚Г Гё Г°ГҐГ§ГіГ«ГјГІГ ГІ: {score}");
             }
         }
         private Label CreateLabel(int indexRow, int indexColum)
@@ -118,16 +118,31 @@ namespace _2048WinFormsApp
 
             if (moved)
             {
+            {
+                case Keys.Right:
+                    moved = PressButtonRight();
+                    break;
+                case Keys.Left:
+                    moved = PressButtonLeft();
+                    break;
+                case Keys.Up:
+                    moved = PressButtonUp();
+                    break;
+                case Keys.Down:
+                    moved = PressButtonDown();
+                    break;
+            }
+
+            if(moved)
+            {
                 GenerateNumber();
                 ShowScore();
             }
         }
 
-        private bool PressButtonRight()
+        private bool PressButtonRight() 
         {
-            for (int i = 0; i < mapSize; i++)
-            {
-                for (int j = mapSize - 1; j >= 0; j--)
+                for (int i = 0; i < mapSize; i++)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
@@ -166,16 +181,13 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
             return true;
         }
 
-        private bool PressButtonLeft()
+        private bool PressButtonLeft() 
         {
-            for (int i = 0; i < mapSize; i++)
-            {
-                for (int j = 0; j < mapSize; j++)
+                for (int i = 0; i < mapSize; i++)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
@@ -213,16 +225,13 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
             return true;
         }
 
-        private bool PressButtonUp()
+        private bool PressButtonUp() 
         {
-            for (int j = 0; j < mapSize; j++)
-            {
-                for (int i = 0; i < mapSize; i++)
+                for (int j = 0; j < mapSize; j++)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
@@ -261,7 +270,6 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
             return true;
         }
@@ -309,7 +317,6 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
             return true;
         }
@@ -326,7 +333,7 @@ namespace _2048WinFormsApp
 
         private void RulesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Нажимай на стрелки и набери как можно больше очков !");
+            MessageBox.Show("ГЌГ Г¦ГЁГ¬Г Г© Г­Г  Г±ГІГ°ГҐГ«ГЄГЁ ГЁ Г­Г ГЎГҐГ°ГЁ ГЄГ ГЄ Г¬Г®Г¦Г­Г® ГЎГ®Г«ГјГёГҐ Г®Г·ГЄГ®Гў !");
         }
     }
 }

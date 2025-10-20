@@ -52,6 +52,7 @@
             // 
             labelScore.AutoSize = true;
             labelScore.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
+
             labelScore.Location = new Point(328, 40);
             labelScore.Name = "labelScore";
             labelScore.Size = new Size(24, 28);
