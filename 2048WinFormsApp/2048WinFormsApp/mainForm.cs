@@ -89,6 +89,8 @@ namespace _2048WinFormsApp
 
         private void MainForm_KeyDown(object sender, KeyEventArgs e)
         {
+            bool moved = false;
+
             if (e.KeyCode == Keys.Right)
             {
                 for (int i = 0; i < mapSize; i++)
@@ -133,6 +135,8 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+
+                moved = true;
             }
 
             if (e.KeyCode == Keys.Left)
@@ -178,6 +182,8 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+
+                moved = true;
             }
 
             if (e.KeyCode == Keys.Up)
@@ -224,6 +230,8 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+
+                moved = true;
             }
 
             if (e.KeyCode == Keys.Down)
@@ -270,10 +278,14 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
-            GenerateNumber();
-            ShowScore();
+                moved = true;
+            }
+            if (moved)
+            {
+                GenerateNumber();
+                ShowScore();
+            }
         }
 
         private void RestartToolStripMenuItem_Click(object sender, EventArgs e)
