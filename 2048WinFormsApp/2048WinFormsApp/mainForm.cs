@@ -231,6 +231,23 @@ namespace _2048WinFormsApp
 
             if (moved)
             {
+            {
+                case Keys.Right:
+                    moved = PressButtonRight();
+                    break;
+                case Keys.Left:
+                    moved = PressButtonLeft();
+                    break;
+                case Keys.Up:
+                    moved = PressButtonUp();
+                    break;
+                case Keys.Down:
+                    moved = PressButtonDown();
+                    break;
+            }
+
+            if(moved)
+            {
                 GenerateNumber();
                 ShowScore();
                 ShowBestScore();
@@ -239,7 +256,7 @@ namespace _2048WinFormsApp
             if (Win())
             {
                 UserResultsManager.SaveResult(new User(userName, score));
-                MessageBox.Show("Поздравляем! Вы достигли 2048!");
+                MessageBox.Show("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ! пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ 2048!");
                 return;
             }
             else if (EndGame())
@@ -250,7 +267,7 @@ namespace _2048WinFormsApp
             }
         }
 
-        private bool PressButtonRight()
+        private bool PressButtonRight() 
         {
             int mapSize = (int)currentBoardSize;
             for (int i = 0; i < mapSize; i++)
@@ -294,12 +311,11 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
             return true;
         }
 
-        private bool PressButtonLeft()
+        private bool PressButtonLeft() 
         {
             int mapSize = (int)currentBoardSize;
             for (int i = 0; i < mapSize; i++)
@@ -343,12 +359,11 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
             return true;
         }
 
-        private bool PressButtonUp()
+        private bool PressButtonUp() 
         {
             int mapSize = (int)currentBoardSize;
             for (int j = 0; j < mapSize; j++)
@@ -392,7 +407,6 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
             return true;
         }
@@ -441,7 +455,6 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
             return true;
         }
@@ -463,7 +476,7 @@ namespace _2048WinFormsApp
 
         private void RulesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Нажимай на стрелки и набери как можно больше очков !");
+            MessageBox.Show("ГЌГ Г¦ГЁГ¬Г Г© Г­Г  Г±ГІГ°ГҐГ«ГЄГЁ ГЁ Г­Г ГЎГҐГ°ГЁ ГЄГ ГЄ Г¬Г®Г¦Г­Г® ГЎГ®Г«ГјГёГҐ Г®Г·ГЄГ®Гў !");
         }
 
         private void ResultsToolStripMenuItem_Click(object sender, EventArgs e)
