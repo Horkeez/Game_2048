@@ -37,23 +37,24 @@
             // 
             // backButton
             // 
+            backButton.BackColor = Color.Coral;
             backButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            backButton.Location = new Point(117, 368);
+            backButton.Location = new Point(133, 413);
             backButton.Name = "backButton";
             backButton.Size = new Size(182, 70);
             backButton.TabIndex = 0;
             backButton.Text = "Назад";
-            backButton.UseVisualStyleBackColor = true;
+            backButton.UseVisualStyleBackColor = false;
             backButton.Click += backButton_Click;
             // 
             // ResultDataGridView
             // 
             ResultDataGridView.AllowUserToAddRows = false;
             ResultDataGridView.AllowUserToDeleteRows = false;
-            ResultDataGridView.BackgroundColor = Color.FromArgb(255, 192, 128);
+            ResultDataGridView.BackgroundColor = Color.Tan;
             ResultDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             ResultDataGridView.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2 });
-            ResultDataGridView.Location = new Point(59, 12);
+            ResultDataGridView.Location = new Point(73, 38);
             ResultDataGridView.Name = "ResultDataGridView";
             ResultDataGridView.RowHeadersWidth = 51;
             ResultDataGridView.Size = new Size(303, 334);
@@ -80,8 +81,8 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.Moccasin;
-            ClientSize = new Size(426, 450);
+            BackColor = Color.DarkGray;
+            ClientSize = new Size(459, 550);
             Controls.Add(ResultDataGridView);
             Controls.Add(backButton);
             Name = "ResultsForm";

@@ -504,7 +504,7 @@ namespace _2048WinFormsApp
         private void ResultsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var resultForm = new ResultsForm(new User(userName, score));
-            resultForm.ShowDialog(this);
+            resultForm.Show(this);
         }
     }
 }

@@ -39,13 +39,15 @@
             // 
             // StartButton
             // 
+            StartButton.BackColor = Color.Coral;
             StartButton.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            StartButton.ForeColor = SystemColors.ActiveCaptionText;
             StartButton.Location = new Point(123, 353);
             StartButton.Name = "StartButton";
             StartButton.Size = new Size(191, 58);
             StartButton.TabIndex = 0;
             StartButton.Text = "Старт";
-            StartButton.UseVisualStyleBackColor = true;
+            StartButton.UseVisualStyleBackColor = false;
             StartButton.Click += StartButton_Click;
             // 
             // nameUserLabel
