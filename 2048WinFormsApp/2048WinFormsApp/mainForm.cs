@@ -10,7 +10,7 @@ namespace _2048WinFormsApp
         private static Random random = new Random();
         private int score = 0;
 
-        public MainForm()
+        public MainForm(string name)
         {
             InitializeComponent();
             StartPosition = FormStartPosition.CenterScreen;
@@ -64,7 +64,7 @@ namespace _2048WinFormsApp
                 int randomIndex = random.Next(emptyCells.Count);
                 var (row, column) = emptyCells[randomIndex];
 
-                if(rand >= 75)
+                if (rand >= 75)
                 {
                     randomNumber = 2;
                 }
@@ -73,12 +73,95 @@ namespace _2048WinFormsApp
                     randomNumber = 4;
                 }
                 labelsMap[row, column].Text = randomNumber.ToString();
+                IsGameOver();
             }
             else
             {
                 MessageBox.Show($"Конец игры!\n Ваш результат: {score}");
             }
         }
+
+        private bool IsGameOver()
+        {
+            if (CheckForWin())
+            {
+                MessageBox.Show($"Поздравляем! Вы собрали плитку 2048 и победили!\nВаш результат: {score}", "Победа!");
+                return true;
+            }
+
+            if (HasEmptyCells())
+            {
+                return false;
+            }
+
+            if (CanMergeCells())
+            {
+                return false;
+            }
+
+            MessageBox.Show($"Конец игры!\nВаш результат: {score}", "Игра окончена");
+            return true;
+        }
+
+        private bool CheckForWin()
+        {
+            for (int i = 0; i < mapSize; i++)
+            {
+                for (int j = 0; j < mapSize; j++)
+                {
+                    if (labelsMap[i, j].Text == "2048")
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        private bool HasEmptyCells()
+        {
+            for (int i = 0; i < mapSize; i++)
+            {
+                for (int j = 0; j < mapSize; j++)
+                {
+                    if (labelsMap[i, j].Text == string.Empty)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        private bool CanMergeCells()
+        {
+            for (int i = 0; i < mapSize; i++)
+            {
+                for (int j = 0; j < mapSize - 1; j++)
+                {
+                    if (labelsMap[i, j].Text != string.Empty &&
+                        labelsMap[i, j].Text == labelsMap[i, j + 1].Text)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            for (int j = 0; j < mapSize; j++)
+            {
+                for (int i = 0; i < mapSize - 1; i++)
+                {
+                    if (labelsMap[i, j].Text != string.Empty &&
+                        labelsMap[i, j].Text == labelsMap[i + 1, j].Text)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         private Label CreateLabel(int indexRow, int indexColum)
         {
             var label = new Label();
@@ -186,6 +269,7 @@ namespace _2048WinFormsApp
                                 if (labelsMap[i, j].Text == labelsMap[i, k].Text)
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
+                                    score += number * 2;
                                     labelsMap[i, j].Text = (number * 2).ToString();
                                     labelsMap[i, k].Text = string.Empty;
                                 }
