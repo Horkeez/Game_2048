@@ -130,7 +130,8 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(443, 501);
+            BackColor = Color.DarkGray;
+            ClientSize = new Size(443, 479);
             Controls.Add(bestScoreLabel);
             Controls.Add(bestLabel);
             Controls.Add(labelScore);

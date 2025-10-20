@@ -133,7 +133,26 @@ namespace _2048WinFormsApp
                     randomNumber = 4;
                 }
                 labelsMap[row, column].Text = randomNumber.ToString();
+                UpdateTileStyle(labelsMap[row, column]);
             }
+        }
+
+        private void UpdateTileStyle(Label label)
+        {
+            if (string.IsNullOrEmpty(label.Text))
+            {
+                label.BackColor = TileStyle.GetColorForValue(0);
+                return;
+            }
+
+            int value = int.Parse(label.Text);
+
+            label.BackColor = TileStyle.GetColorForValue(value);
+
+            float fontSize = TileStyle.GetFontSizeForValue(value);
+            label.Font = new Font(label.Font.FontFamily, fontSize, FontStyle.Bold, GraphicsUnit.Point, 204);
+
+            label.ForeColor = TileStyle.GetTextColorForValue(value);
         }
 
         private bool Win()
@@ -196,7 +215,7 @@ namespace _2048WinFormsApp
             var label = new Label();
             int labelSize = boardSizeSettings[currentBoardSize].labelSize;
 
-            label.BackColor = SystemColors.ButtonShadow;
+            label.BackColor = TileStyle.GetColorForValue(0);
             label.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
             label.Name = "0";
             label.Size = new Size(labelSize, labelSize);
@@ -269,6 +288,8 @@ namespace _2048WinFormsApp
                                     score += number * 2;
                                     labelsMap[i, j].Text = (number * 2).ToString();
                                     labelsMap[i, k].Text = string.Empty;
+                                    UpdateTileStyle(labelsMap[i, j]);
+                                    UpdateTileStyle(labelsMap[i, k]);
                                 }
                                 break;
                             }
@@ -289,6 +310,8 @@ namespace _2048WinFormsApp
                             {
                                 labelsMap[i, j].Text = labelsMap[i, k].Text;
                                 labelsMap[i, k].Text = string.Empty;
+                                UpdateTileStyle(labelsMap[i, j]);
+                                UpdateTileStyle(labelsMap[i, k]);
                                 break;
                             }
                         }
@@ -318,6 +341,8 @@ namespace _2048WinFormsApp
                                     score += number * 2;
                                     labelsMap[i, j].Text = (number * 2).ToString();
                                     labelsMap[i, k].Text = string.Empty;
+                                    UpdateTileStyle(labelsMap[i, j]);
+                                    UpdateTileStyle(labelsMap[i, k]);
                                 }
                                 break;
                             }
@@ -338,6 +363,8 @@ namespace _2048WinFormsApp
                             {
                                 labelsMap[i, j].Text = labelsMap[i, k].Text;
                                 labelsMap[i, k].Text = string.Empty;
+                                UpdateTileStyle(labelsMap[i, j]);
+                                UpdateTileStyle(labelsMap[i, k]);
                                 break;
                             }
                         }
@@ -367,6 +394,8 @@ namespace _2048WinFormsApp
                                     score += number * 2;
                                     labelsMap[i, j].Text = (number * 2).ToString();
                                     labelsMap[k, j].Text = string.Empty;
+                                    UpdateTileStyle(labelsMap[i, j]);
+                                    UpdateTileStyle(labelsMap[k, j]);
                                 }
                                 break;
                             }
@@ -387,6 +416,8 @@ namespace _2048WinFormsApp
                             {
                                 labelsMap[i, j].Text = labelsMap[k, j].Text;
                                 labelsMap[k, j].Text = string.Empty;
+                                UpdateTileStyle(labelsMap[i, j]);
+                                UpdateTileStyle(labelsMap[k, j]);
                                 break;
                             }
                         }
@@ -416,6 +447,8 @@ namespace _2048WinFormsApp
                                     score += number * 2;
                                     labelsMap[i, j].Text = (number * 2).ToString();
                                     labelsMap[k, j].Text = string.Empty;
+                                    UpdateTileStyle(labelsMap[i, j]);
+                                    UpdateTileStyle(labelsMap[k, j]);
                                 }
                                 break;
                             }
@@ -436,6 +469,8 @@ namespace _2048WinFormsApp
                             {
                                 labelsMap[i, j].Text = labelsMap[k, j].Text;
                                 labelsMap[k, j].Text = string.Empty;
+                                UpdateTileStyle(labelsMap[i, j]);
+                                UpdateTileStyle(labelsMap[k, j]);
                                 break;
                             }
                         }
