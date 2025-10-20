@@ -35,33 +35,36 @@
             правилаToolStripMenuItem = new ToolStripMenuItem();
             перезапуститьToolStripMenuItem = new ToolStripMenuItem();
             выйтиToolStripMenuItem = new ToolStripMenuItem();
+            результатыToolStripMenuItem = new ToolStripMenuItem();
+            bestScoreLabel = new Label();
+            bestLabel = new Label();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // labelScoreName
             // 
             labelScoreName.AutoSize = true;
-            labelScoreName.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            labelScoreName.Location = new Point(255, 40);
+            labelScoreName.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            labelScoreName.Location = new Point(12, 44);
             labelScoreName.Name = "labelScoreName";
-            labelScoreName.Size = new Size(67, 28);
+            labelScoreName.Size = new Size(60, 25);
             labelScoreName.TabIndex = 0;
             labelScoreName.Text = "Счет: ";
             // 
             // labelScore
             // 
             labelScore.AutoSize = true;
-            labelScore.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            labelScore.Location = new Point(328, 40);
+            labelScore.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            labelScore.Location = new Point(78, 44);
             labelScore.Name = "labelScore";
-            labelScore.Size = new Size(24, 28);
+            labelScore.Size = new Size(22, 25);
             labelScore.TabIndex = 1;
             labelScore.Text = "0";
             // 
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { менюToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { менюToolStripMenuItem, результатыToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(443, 28);
@@ -96,11 +99,40 @@
             выйтиToolStripMenuItem.Text = "Выйти";
             выйтиToolStripMenuItem.Click += ExitToolStripMenuItem_Click;
             // 
+            // результатыToolStripMenuItem
+            // 
+            результатыToolStripMenuItem.Name = "результатыToolStripMenuItem";
+            результатыToolStripMenuItem.Size = new Size(100, 24);
+            результатыToolStripMenuItem.Text = "Результаты";
+            результатыToolStripMenuItem.Click += ResultsToolStripMenuItem_Click;
+            // 
+            // bestScoreLabel
+            // 
+            bestScoreLabel.AutoSize = true;
+            bestScoreLabel.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            bestScoreLabel.Location = new Point(352, 44);
+            bestScoreLabel.Name = "bestScoreLabel";
+            bestScoreLabel.Size = new Size(22, 25);
+            bestScoreLabel.TabIndex = 4;
+            bestScoreLabel.Text = "0";
+            // 
+            // bestLabel
+            // 
+            bestLabel.AutoSize = true;
+            bestLabel.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            bestLabel.Location = new Point(262, 44);
+            bestLabel.Name = "bestLabel";
+            bestLabel.Size = new Size(84, 23);
+            bestLabel.TabIndex = 3;
+            bestLabel.Text = "Лучший: ";
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(443, 501);
+            Controls.Add(bestScoreLabel);
+            Controls.Add(bestLabel);
             Controls.Add(labelScore);
             Controls.Add(labelScoreName);
             Controls.Add(menuStrip1);
@@ -124,5 +156,8 @@
         private ToolStripMenuItem правилаToolStripMenuItem;
         private ToolStripMenuItem перезапуститьToolStripMenuItem;
         private ToolStripMenuItem выйтиToolStripMenuItem;
+        private ToolStripMenuItem результатыToolStripMenuItem;
+        private Label bestScoreLabel;
+        private Label bestLabel;
     }
 }

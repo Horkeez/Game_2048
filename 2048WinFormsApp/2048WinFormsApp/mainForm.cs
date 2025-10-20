@@ -9,11 +9,14 @@ namespace _2048WinFormsApp
         private int distanseLabel = 15;
         private static Random random = new Random();
         private int score = 0;
+        private int bestScore = 0;
+        private string userName;
 
         public MainForm(string name)
         {
             InitializeComponent();
             StartPosition = FormStartPosition.CenterScreen;
+            userName = name;
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -21,6 +24,37 @@ namespace _2048WinFormsApp
             InitMap();
             GenerateNumber();
             ShowScore();
+            CalculateBestScore();
+        }
+
+        private void CalculateBestScore()
+        {
+            var users = UserResultsManager.GetAllResults();
+            if (users.Count == 0)
+            {
+                return;
+            }
+
+            bestScore = users[0].Score;
+            foreach (var user in users)
+            {
+                if (user.Score > bestScore)
+                {
+                    bestScore = user.Score;
+                }
+            }
+
+            ShowBestScore();
+        }
+
+        private void ShowBestScore()
+        {
+            if (score > bestScore)
+            {
+                bestScore = score;
+            }
+
+            bestScoreLabel.Text = bestScore.ToString();
         }
 
         private void ShowScore()
@@ -73,37 +107,10 @@ namespace _2048WinFormsApp
                     randomNumber = 4;
                 }
                 labelsMap[row, column].Text = randomNumber.ToString();
-                IsGameOver();
-            }
-            else
-            {
-                MessageBox.Show($"Конец игры!\n Ваш результат: {score}");
             }
         }
 
-        private bool IsGameOver()
-        {
-            if (CheckForWin())
-            {
-                MessageBox.Show($"Поздравляем! Вы собрали плитку 2048 и победили!\nВаш результат: {score}", "Победа!");
-                return true;
-            }
-
-            if (HasEmptyCells())
-            {
-                return false;
-            }
-
-            if (CanMergeCells())
-            {
-                return false;
-            }
-
-            MessageBox.Show($"Конец игры!\nВаш результат: {score}", "Игра окончена");
-            return true;
-        }
-
-        private bool CheckForWin()
+        private bool Win()
         {
             for (int i = 0; i < mapSize; i++)
             {
@@ -118,7 +125,7 @@ namespace _2048WinFormsApp
             return false;
         }
 
-        private bool HasEmptyCells()
+        private bool EndGame()
         {
             for (int i = 0; i < mapSize; i++)
             {
@@ -126,40 +133,34 @@ namespace _2048WinFormsApp
                 {
                     if (labelsMap[i, j].Text == string.Empty)
                     {
-                        return true;
+                        return false;
                     }
                 }
             }
-            return false;
-        }
 
-        private bool CanMergeCells()
-        {
             for (int i = 0; i < mapSize; i++)
             {
                 for (int j = 0; j < mapSize - 1; j++)
                 {
-                    if (labelsMap[i, j].Text != string.Empty &&
-                        labelsMap[i, j].Text == labelsMap[i, j + 1].Text)
+                    if (labelsMap[i, j].Text == labelsMap[i, j + 1].Text)
                     {
-                        return true;
+                        return false;
                     }
                 }
             }
 
-            for (int j = 0; j < mapSize; j++)
+            for (int i = 0; i < mapSize - 1; i++)
             {
-                for (int i = 0; i < mapSize - 1; i++)
+                for (int j = 0; j < mapSize; j++)
                 {
-                    if (labelsMap[i, j].Text != string.Empty &&
-                        labelsMap[i, j].Text == labelsMap[i + 1, j].Text)
+                    if (labelsMap[i, j].Text == labelsMap[i + 1, j].Text)
                     {
-                        return true;
+                        return false;
                     }
                 }
             }
 
-            return false;
+            return true;
         }
 
         private Label CreateLabel(int indexRow, int indexColum)
@@ -203,6 +204,20 @@ namespace _2048WinFormsApp
             {
                 GenerateNumber();
                 ShowScore();
+                ShowBestScore();
+            }
+
+            if (Win())
+            {
+                UserResultsManager.SaveResult(new User(userName, score));
+                MessageBox.Show("Поздравляем! Вы достигли 2048!");
+                return;
+            }
+            else if (EndGame())
+            {
+                UserResultsManager.SaveResult(new User(userName, score));
+                MessageBox.Show("Game OVER!");
+                return;
             }
         }
 
@@ -411,6 +426,12 @@ namespace _2048WinFormsApp
         private void RulesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             MessageBox.Show("Нажимай на стрелки и набери как можно больше очков !");
+        }
+
+        private void ResultsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var resultForm = new ResultsForm(new User(userName, score));
+            resultForm.ShowDialog(this);
         }
     }
 }
