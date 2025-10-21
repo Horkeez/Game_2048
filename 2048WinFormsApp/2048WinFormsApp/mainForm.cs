@@ -29,21 +29,8 @@ namespace _2048WinFormsApp
 
         private void CalculateBestScore()
         {
-            var users = UserResultsManager.GetAllResults();
-            if (users.Count == 0)
-            {
-                return;
-            }
 
-            bestScore = users[0].Score;
-            foreach (var user in users)
-            {
-                if (user.Score > bestScore)
-                {
-                    bestScore = user.Score;
-                }
-            }
-
+            bestScore = UserResultsManager.GetBestScore();
             ShowBestScore();
         }
 
@@ -209,13 +196,13 @@ namespace _2048WinFormsApp
 
             if (Win())
             {
-                UserResultsManager.SaveResult(new User(userName, score));
+                UserResultsManager.Save(new User(userName, score));
                 MessageBox.Show("Поздравляем! Вы достигли 2048!");
                 return;
             }
             else if (EndGame())
             {
-                UserResultsManager.SaveResult(new User(userName, score));
+                UserResultsManager.Save(new User(userName, score));
                 MessageBox.Show("Game OVER!");
                 return;
             }
