@@ -78,6 +78,7 @@
             radioButton4x4.TabStop = true;
             radioButton4x4.Text = "4х4";
             radioButton4x4.UseVisualStyleBackColor = true;
+            radioButton4x4.CheckedChanged += radioButton4x4_CheckedChanged;
             // 
             // radioButton5x5
             // 
@@ -103,6 +104,7 @@
             radioButton6x6.TabStop = true;
             radioButton6x6.Text = "6х6";
             radioButton6x6.UseVisualStyleBackColor = true;
+            radioButton6x6.CheckedChanged += radioButton6x6_CheckedChanged;
             // 
             // label1
             // 
