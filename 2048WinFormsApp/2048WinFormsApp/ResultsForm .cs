@@ -21,7 +21,7 @@ namespace _2048WinFormsApp
 
         private List<User> LoadResults()
         {
-            List<User> results = UserResultsManager.GetAllResults();
+            List<User> results = UserResultsManager.GetAll();
             results = results.OrderByDescending(r => r.Score).ToList();
             return results;
 

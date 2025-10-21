@@ -41,21 +41,7 @@ namespace _2048WinFormsApp
 
         private void CalculateBestScore()
         {
-            var users = UserResultsManager.GetAllResults();
-            if (users.Count == 0)
-            {
-                return;
-            }
-
-            bestScore = users[0].Score;
-            foreach (var user in users)
-            {
-                if (user.Score > bestScore)
-                {
-                    bestScore = user.Score;
-                }
-            }
-
+            bestScore = UserResultsManager.GetBestScore();
             ShowBestScore();
         }
 
@@ -265,13 +251,13 @@ namespace _2048WinFormsApp
 
             if (Win())
             {
-                UserResultsManager.SaveResult(new User(userName, score));
-                MessageBox.Show("Поздравляем! Вы достигли 2048!");
+                UserResultsManager.Save(new User(userName, score));
+                MessageBox.Show("РџРѕР·РґСЂР°РІР»СЏРµРј! Р’С‹ РґРѕСЃС‚РёРіР»Рё 2048!");
                 return;
             }
             else if (EndGame())
             {
-                UserResultsManager.SaveResult(new User(userName, score));
+                UserResultsManager.Save(new User(userName, score));
                 MessageBox.Show("Game OVER!");
                 return;
             }
@@ -288,7 +274,7 @@ namespace _2048WinFormsApp
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = j - 1; k >= 0; k--)
+                        for (int k = j + 1; k < mapSize; k++)
                         {
                             if (labelsMap[i, k].Text != string.Empty)
                             {
@@ -341,7 +327,7 @@ namespace _2048WinFormsApp
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = j + 1; k < mapSize; k++)
+                        for (int k = j - 1; k >= 0; k--)
                         {
                             if (labelsMap[i, k].Text != string.Empty)
                             {
@@ -394,7 +380,7 @@ namespace _2048WinFormsApp
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = i + 1; k < mapSize; k++)
+                        for (int k = i - 1; k >= 0; k--)
                         {
                             if (labelsMap[k, j].Text != string.Empty)
                             {
@@ -443,11 +429,11 @@ namespace _2048WinFormsApp
 
             for (int j = 0; j < mapSize; j++)
             {
-                for (int i = mapSize - 1; i >= 0; i--)
+                for (int i = mapSize - 2; i >= 0; i--)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = i - 1; k >= 0; k--)
+                        for (int k = i + 1; k < mapSize; k++)
                         {
                             if (labelsMap[k, j].Text != string.Empty)
                             {
@@ -506,7 +492,7 @@ namespace _2048WinFormsApp
 
         private void RulesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Нажимай на стрелки и набери как можно больше очков !");
+            MessageBox.Show("РќР°Р¶РёРјР°Р№ РЅР° СЃС‚СЂРµР»РєРё Рё СЃРѕР±РµСЂРё 2048!");
         }
 
         private void ResultsToolStripMenuItem_Click(object sender, EventArgs e)

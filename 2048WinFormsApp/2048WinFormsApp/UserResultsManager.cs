@@ -11,7 +11,7 @@ namespace _2048WinFormsApp
     {
         private static readonly string filePath = "results.json";
 
-        public static List<User> GetAllResults()
+        public static List<User> GetAll()
         {
             if (!File.Exists(filePath))
                 return new List<User>();
@@ -30,15 +30,25 @@ namespace _2048WinFormsApp
             }
         }
 
-        public static void SaveResult(User user)
+        public static void Save(User user)
         {
-            List<User> results = GetAllResults();
+            List<User> results = GetAll();
             results.Add(user);
 
             results = results.OrderByDescending(r => r.Score).ToList();
 
             string json = JsonSerializer.Serialize(results);
             File.WriteAllText(filePath, json);
+        }
+
+        public static int GetBestScore()
+        {
+            var users = GetAll();
+            if (users.Count == 0)
+            {
+                return 0;
+            }
+            return users.Max(u => u.Score);
         }
     }
 }
