@@ -231,23 +231,6 @@ namespace _2048WinFormsApp
 
             if (moved)
             {
-            {
-                case Keys.Right:
-                    moved = PressButtonRight();
-                    break;
-                case Keys.Left:
-                    moved = PressButtonLeft();
-                    break;
-                case Keys.Up:
-                    moved = PressButtonUp();
-                    break;
-                case Keys.Down:
-                    moved = PressButtonDown();
-                    break;
-            }
-
-            if(moved)
-            {
                 GenerateNumber();
                 ShowScore();
                 ShowBestScore();
@@ -256,7 +239,7 @@ namespace _2048WinFormsApp
             if (Win())
             {
                 UserResultsManager.SaveResult(new User(userName, score));
-                MessageBox.Show("�����������! �� �������� 2048!");
+                MessageBox.Show("Поздравляем! Вы достигли 2048!");
                 return;
             }
             else if (EndGame())
@@ -267,7 +250,7 @@ namespace _2048WinFormsApp
             }
         }
 
-        private bool PressButtonRight() 
+        private bool PressButtonRight()
         {
             int mapSize = (int)currentBoardSize;
             for (int i = 0; i < mapSize; i++)
@@ -311,11 +294,12 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
 
-        private bool PressButtonLeft() 
+        private bool PressButtonLeft()
         {
             int mapSize = (int)currentBoardSize;
             for (int i = 0; i < mapSize; i++)
@@ -359,11 +343,12 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
 
-        private bool PressButtonUp() 
+        private bool PressButtonUp()
         {
             int mapSize = (int)currentBoardSize;
             for (int j = 0; j < mapSize; j++)
@@ -407,6 +392,7 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
@@ -455,6 +441,7 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
@@ -476,7 +463,7 @@ namespace _2048WinFormsApp
 
         private void RulesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Íàæèìàé íà ñòðåëêè è íàáåðè êàê ìîæíî áîëüøå î÷êîâ !");
+            MessageBox.Show("Нажимай на стрелки и собери 2048!");
         }
 
         private void ResultsToolStripMenuItem_Click(object sender, EventArgs e)
