@@ -47,21 +47,7 @@ namespace _2048WinFormsApp
 
         private void CalculateBestScore()
         {
-            var users = UserResultsManager.GetAllResults();
-            if (users.Count == 0)
-            {
-                return;
-            }
-
-            bestScore = users[0].Score;
-            foreach (var user in users)
-            {
-                if (user.Score > bestScore)
-                {
-                    bestScore = user.Score;
-                }
-            }
-
+            bestScore = UserResultsManager.GetBestScore();
             ShowBestScore();
         }
 
@@ -231,23 +217,6 @@ namespace _2048WinFormsApp
 
             if (moved)
             {
-            {
-                case Keys.Right:
-                    moved = PressButtonRight();
-                    break;
-                case Keys.Left:
-                    moved = PressButtonLeft();
-                    break;
-                case Keys.Up:
-                    moved = PressButtonUp();
-                    break;
-                case Keys.Down:
-                    moved = PressButtonDown();
-                    break;
-            }
-
-            if(moved)
-            {
                 GenerateNumber();
                 ShowScore();
                 ShowBestScore();
@@ -255,19 +224,19 @@ namespace _2048WinFormsApp
 
             if (Win())
             {
-                UserResultsManager.SaveResult(new User(userName, score));
-                MessageBox.Show("�����������! �� �������� 2048!");
+                UserResultsManager.Save(new User(userName, score));
+                MessageBox.Show("Поздравляем! Вы достигли 2048!");
                 return;
             }
             else if (EndGame())
             {
-                UserResultsManager.SaveResult(new User(userName, score));
+                UserResultsManager.Save(new User(userName, score));
                 MessageBox.Show("Game OVER!");
                 return;
             }
         }
 
-        private bool PressButtonRight() 
+        private bool PressButtonRight()
         {
             int mapSize = (int)currentBoardSize;
             for (int i = 0; i < mapSize; i++)
@@ -276,7 +245,7 @@ namespace _2048WinFormsApp
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = j - 1; k >= 0; k--)
+                        for (int k = j + 1; k < mapSize; k++)
                         {
                             if (labelsMap[i, k].Text != string.Empty)
                             {
@@ -284,8 +253,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[i, k].Text = string.Empty;
+                                    labelsMap[i, k].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -311,11 +280,12 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
 
-        private bool PressButtonLeft() 
+        private bool PressButtonLeft()
         {
             int mapSize = (int)currentBoardSize;
             for (int i = 0; i < mapSize; i++)
@@ -324,7 +294,7 @@ namespace _2048WinFormsApp
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = j + 1; k < mapSize; k++)
+                        for (int k = j - 1; k >= 0; k--)
                         {
                             if (labelsMap[i, k].Text != string.Empty)
                             {
@@ -332,8 +302,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[i, k].Text = string.Empty;
+                                    labelsMap[i, k].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -359,11 +329,12 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
 
-        private bool PressButtonUp() 
+        private bool PressButtonUp()
         {
             int mapSize = (int)currentBoardSize;
             for (int j = 0; j < mapSize; j++)
@@ -372,7 +343,7 @@ namespace _2048WinFormsApp
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = i + 1; k < mapSize; k++)
+                        for (int k = i - 1; k >= 0; k--)
                         {
                             if (labelsMap[k, j].Text != string.Empty)
                             {
@@ -380,8 +351,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[k, j].Text = string.Empty;
+                                    labelsMap[k, j].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -407,6 +378,7 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
@@ -416,11 +388,11 @@ namespace _2048WinFormsApp
             int mapSize = (int)currentBoardSize;
             for (int j = 0; j < mapSize; j++)
             {
-                for (int i = mapSize - 1; i >= 0; i--)
+                for (int i = mapSize - 2; i >= 0; i--)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = i - 1; k >= 0; k--)
+                        for (int k = i + 1; k < mapSize; k++)
                         {
                             if (labelsMap[k, j].Text != string.Empty)
                             {
@@ -428,8 +400,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[k, j].Text = string.Empty;
+                                    labelsMap[k, j].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -455,6 +427,7 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
@@ -476,7 +449,7 @@ namespace _2048WinFormsApp
 
         private void RulesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Íàæèìàé íà ñòðåëêè è íàáåðè êàê ìîæíî áîëüøå î÷êîâ !");
+            MessageBox.Show("Нажимай на стрелки и набери как можно больше очков !");
         }
 
         private void ResultsToolStripMenuItem_Click(object sender, EventArgs e)
