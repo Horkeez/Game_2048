@@ -189,6 +189,23 @@ namespace _2048WinFormsApp
 
             if (moved)
             {
+            {
+                case Keys.Right:
+                    moved = PressButtonRight();
+                    break;
+                case Keys.Left:
+                    moved = PressButtonLeft();
+                    break;
+                case Keys.Up:
+                    moved = PressButtonUp();
+                    break;
+                case Keys.Down:
+                    moved = PressButtonDown();
+                    break;
+            }
+
+            if(moved)
+            {
                 GenerateNumber();
                 ShowScore();
                 ShowBestScore();
@@ -197,7 +214,7 @@ namespace _2048WinFormsApp
             if (Win())
             {
                 UserResultsManager.Save(new User(userName, score));
-                MessageBox.Show("Поздравляем! Вы достигли 2048!");
+                MessageBox.Show("РџРѕР·РґСЂР°РІР»СЏРµРј! Р’С‹ РґРѕСЃС‚РёРіР»Рё 2048!");
                 return;
             }
             else if (EndGame())
@@ -208,107 +225,99 @@ namespace _2048WinFormsApp
             }
         }
 
-        private bool PressButtonRight()
+        private bool PressButtonRight() 
         {
-            for (int i = 0; i < mapSize; i++)
-            {
-                for (int j = mapSize - 1; j >= 0; j--)
-                {
-                    if (labelsMap[i, j].Text != string.Empty)
-                    {
-                        for (int k = j - 1; k >= 0; k--)
-                        {
-                            if (labelsMap[i, k].Text != string.Empty)
-                            {
-                                if (labelsMap[i, j].Text == labelsMap[i, k].Text)
-                                {
-                                    var number = int.Parse(labelsMap[i, j].Text);
-                                    score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[i, k].Text = string.Empty;
-                                }
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-
-            for (int i = 0; i < mapSize; i++)
-            {
-                for (int j = mapSize - 1; j >= 0; j--)
-                {
-                    if (labelsMap[i, j].Text == string.Empty)
-                    {
-                        for (int k = j - 1; k >= 0; k--)
-                        {
-                            if (labelsMap[i, k].Text != string.Empty)
-                            {
-                                labelsMap[i, j].Text = labelsMap[i, k].Text;
-                                labelsMap[i, k].Text = string.Empty;
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-
-            return true;
-        }
-
-        private bool PressButtonLeft()
-        {
-            for (int i = 0; i < mapSize; i++)
-            {
-                for (int j = 0; j < mapSize; j++)
-                {
-                    if (labelsMap[i, j].Text != string.Empty)
-                    {
-                        for (int k = j + 1; k < mapSize; k++)
-                        {
-                            if (labelsMap[i, k].Text != string.Empty)
-                            {
-                                if (labelsMap[i, j].Text == labelsMap[i, k].Text)
-                                {
-                                    var number = int.Parse(labelsMap[i, j].Text);
-                                    score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[i, k].Text = string.Empty;
-                                }
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-
-            for (int i = 0; i < mapSize; i++)
-            {
-                for (int j = 0; j < mapSize; j++)
-                {
-                    if (labelsMap[i, j].Text == string.Empty)
-                    {
-                        for (int k = j + 1; k < mapSize; k++)
-                        {
-                            if (labelsMap[i, k].Text != string.Empty)
-                            {
-                                labelsMap[i, j].Text = labelsMap[i, k].Text;
-                                labelsMap[i, k].Text = string.Empty;
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-
-            return true;
-        }
-
-        private bool PressButtonUp()
-        {
-            for (int j = 0; j < mapSize; j++)
-            {
                 for (int i = 0; i < mapSize; i++)
+                {
+                    if (labelsMap[i, j].Text != string.Empty)
+                    {
+                        for (int k = j - 1; k >= 0; k--)
+                        {
+                            if (labelsMap[i, k].Text != string.Empty)
+                            {
+                                if (labelsMap[i, j].Text == labelsMap[i, k].Text)
+                                {
+                                    var number = int.Parse(labelsMap[i, j].Text);
+                                    score += number * 2;
+                                    labelsMap[i, j].Text = (number * 2).ToString();
+                                    labelsMap[i, k].Text = string.Empty;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            for (int i = 0; i < mapSize; i++)
+            {
+                for (int j = mapSize - 1; j >= 0; j--)
+                {
+                    if (labelsMap[i, j].Text == string.Empty)
+                    {
+                        for (int k = j - 1; k >= 0; k--)
+                        {
+                            if (labelsMap[i, k].Text != string.Empty)
+                            {
+                                labelsMap[i, j].Text = labelsMap[i, k].Text;
+                                labelsMap[i, k].Text = string.Empty;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+            return true;
+        }
+
+        private bool PressButtonLeft() 
+        {
+                for (int i = 0; i < mapSize; i++)
+                {
+                    if (labelsMap[i, j].Text != string.Empty)
+                    {
+                        for (int k = j + 1; k < mapSize; k++)
+                        {
+                            if (labelsMap[i, k].Text != string.Empty)
+                            {
+                                if (labelsMap[i, j].Text == labelsMap[i, k].Text)
+                                {
+                                    var number = int.Parse(labelsMap[i, j].Text);
+                                    score += number * 2;
+                                    labelsMap[i, j].Text = (number * 2).ToString();
+                                    labelsMap[i, k].Text = string.Empty;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            for (int i = 0; i < mapSize; i++)
+            {
+                for (int j = 0; j < mapSize; j++)
+                {
+                    if (labelsMap[i, j].Text == string.Empty)
+                    {
+                        for (int k = j + 1; k < mapSize; k++)
+                        {
+                            if (labelsMap[i, k].Text != string.Empty)
+                            {
+                                labelsMap[i, j].Text = labelsMap[i, k].Text;
+                                labelsMap[i, k].Text = string.Empty;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+            return true;
+        }
+
+        private bool PressButtonUp() 
+        {
+                for (int j = 0; j < mapSize; j++)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
@@ -347,7 +356,6 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
             return true;
         }
@@ -395,7 +403,6 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
-            }
 
             return true;
         }
@@ -412,7 +419,7 @@ namespace _2048WinFormsApp
 
         private void RulesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Нажимай на стрелки и набери как можно больше очков !");
+            MessageBox.Show("РќР°Р¶РёРјР°Р№ РЅР° СЃС‚СЂРµР»РєРё Рё РЅР°Р±РµСЂРё РєР°Рє РјРѕР¶РЅРѕ Р±РѕР»СЊС€Рµ РѕС‡РєРѕРІ !");
         }
 
         private void ResultsToolStripMenuItem_Click(object sender, EventArgs e)
