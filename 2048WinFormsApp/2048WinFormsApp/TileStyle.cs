@@ -1,8 +1,12 @@
 ﻿public static class TileStyle
 {
+    public const int EmptyTileValue = 0;
+
+    public static readonly Color EmptyTileColor = Color.FromArgb(204, 192, 179);
+
     private static readonly Dictionary<int, Color> TileColors = new Dictionary<int, Color>
     {
-        { 0, Color.FromArgb(205, 193, 180) },
+        { EmptyTileValue, EmptyTileColor },
         { 2, Color.FromArgb(238, 228, 218) },
         { 4, Color.FromArgb(237, 224, 200) },
         { 8, Color.FromArgb(242, 177, 121) },
@@ -26,6 +30,9 @@
 
     public static float GetFontSizeForValue(int value)
     {
+        if (value == EmptyTileValue)
+            return 0.0F;
+
         string valueStr = value.ToString();
         int length = valueStr.Length;
 
@@ -41,6 +48,9 @@
 
     public static Color GetTextColorForValue(int value)
     {
+        if (value == EmptyTileValue)
+            return Color.Transparent;
+
         if (value <= 4)
             return Color.FromArgb(119, 110, 101);
 

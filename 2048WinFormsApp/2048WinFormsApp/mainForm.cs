@@ -1,6 +1,5 @@
 namespace _2048WinFormsApp
 {
-
     public partial class MainForm : Form
     {
         private BoardSize currentBoardSize;
@@ -12,6 +11,7 @@ namespace _2048WinFormsApp
         private int score = 0;
         private int bestScore = 0;
         private string userName;
+        private const int BaseStandardTileSize = 90;
 
         private readonly Dictionary<BoardSize, (int labelSize, int formWidth, int formHeight)> boardSizeSettings =
             new Dictionary<BoardSize, (int labelSize, int formWidth, int formHeight)>()
@@ -114,28 +114,38 @@ namespace _2048WinFormsApp
             if (emptyCells.Count > 0)
             {
                 int randomNumber;
-                int rand = new Random().Next(1, 101);
+                int rand = random.Next(1, 101);
                 int randomIndex = random.Next(emptyCells.Count);
                 var (row, column) = emptyCells[randomIndex];
 
                 if (rand >= 75)
                 {
-                    randomNumber = 2;
+                    randomNumber = 4;
                 }
                 else
                 {
-                    randomNumber = 4;
+                    randomNumber = 2;
                 }
-                labelsMap[row, column].Text = randomNumber.ToString();
-                UpdateTileStyle(labelsMap[row, column]);
+                SetCellValue(labelsMap[row, column], randomNumber.ToString());
             }
+        }
+
+        private void SetCellValue(Label label, string value)
+        {
+            label.Text = value;
+            OnCellValueChanged(label);
+        }
+
+        private void OnCellValueChanged(Label label)
+        {
+            UpdateTileStyle(label);
         }
 
         private void UpdateTileStyle(Label label)
         {
             if (string.IsNullOrEmpty(label.Text))
             {
-                label.BackColor = TileStyle.GetColorForValue(0);
+                label.BackColor = TileStyle.GetColorForValue(TileStyle.EmptyTileValue);
                 return;
             }
 
@@ -143,9 +153,13 @@ namespace _2048WinFormsApp
 
             label.BackColor = TileStyle.GetColorForValue(value);
 
-            float fontSize = TileStyle.GetFontSizeForValue(value);
-            label.Font = new Font(label.Font.FontFamily, fontSize, FontStyle.Bold, GraphicsUnit.Point, 204);
+            int currentTileSize = boardSizeSettings[currentBoardSize].labelSize;
+            float baseFontSize = TileStyle.GetFontSizeForValue(value);
 
+            float fontScaleFactor = (float)currentTileSize / BaseStandardTileSize;
+            float scaledFontSize = baseFontSize * fontScaleFactor;
+
+            label.Font = new Font(label.Font.FontFamily, scaledFontSize, FontStyle.Bold, GraphicsUnit.Point, 204);
             label.ForeColor = TileStyle.GetTextColorForValue(value);
         }
 
@@ -209,7 +223,7 @@ namespace _2048WinFormsApp
             var label = new Label();
             int labelSize = boardSizeSettings[currentBoardSize].labelSize;
 
-            label.BackColor = TileStyle.GetColorForValue(0);
+            label.BackColor = TileStyle.GetColorForValue(TileStyle.EmptyTileValue);
             label.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
             label.Name = "0";
             label.Size = new Size(labelSize, labelSize);
@@ -266,6 +280,8 @@ namespace _2048WinFormsApp
         private bool PressButtonRight()
         {
             int mapSize = (int)currentBoardSize;
+            bool moved = false;
+
             for (int i = 0; i < mapSize; i++)
             {
                 for (int j = mapSize - 1; j >= 0; j--)
@@ -280,10 +296,9 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[i, k].Text = string.Empty;
-                                    UpdateTileStyle(labelsMap[i, j]);
-                                    UpdateTileStyle(labelsMap[i, k]);
+                                    SetCellValue(labelsMap[i, j], (number * 2).ToString());
+                                    SetCellValue(labelsMap[i, k], string.Empty);
+                                    moved = true;
                                 }
                                 break;
                             }
@@ -302,10 +317,9 @@ namespace _2048WinFormsApp
                         {
                             if (labelsMap[i, k].Text != string.Empty)
                             {
-                                labelsMap[i, j].Text = labelsMap[i, k].Text;
-                                labelsMap[i, k].Text = string.Empty;
-                                UpdateTileStyle(labelsMap[i, j]);
-                                UpdateTileStyle(labelsMap[i, k]);
+                                SetCellValue(labelsMap[i, j], labelsMap[i, k].Text);
+                                SetCellValue(labelsMap[i, k], string.Empty);
+                                moved = true;
                                 break;
                             }
                         }
@@ -313,12 +327,14 @@ namespace _2048WinFormsApp
                 }
             }
 
-            return true;
+            return moved;
         }
 
         private bool PressButtonLeft()
         {
             int mapSize = (int)currentBoardSize;
+            bool moved = false;
+
             for (int i = 0; i < mapSize; i++)
             {
                 for (int j = 0; j < mapSize; j++)
@@ -333,10 +349,9 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[i, k].Text = string.Empty;
-                                    UpdateTileStyle(labelsMap[i, j]);
-                                    UpdateTileStyle(labelsMap[i, k]);
+                                    SetCellValue(labelsMap[i, j], (number * 2).ToString());
+                                    SetCellValue(labelsMap[i, k], string.Empty);
+                                    moved = true;
                                 }
                                 break;
                             }
@@ -355,10 +370,9 @@ namespace _2048WinFormsApp
                         {
                             if (labelsMap[i, k].Text != string.Empty)
                             {
-                                labelsMap[i, j].Text = labelsMap[i, k].Text;
-                                labelsMap[i, k].Text = string.Empty;
-                                UpdateTileStyle(labelsMap[i, j]);
-                                UpdateTileStyle(labelsMap[i, k]);
+                                SetCellValue(labelsMap[i, j], labelsMap[i, k].Text);
+                                SetCellValue(labelsMap[i, k], string.Empty);
+                                moved = true;
                                 break;
                             }
                         }
@@ -366,12 +380,14 @@ namespace _2048WinFormsApp
                 }
             }
 
-            return true;
+            return moved;
         }
 
         private bool PressButtonUp()
         {
             int mapSize = (int)currentBoardSize;
+            bool moved = false;
+
             for (int j = 0; j < mapSize; j++)
             {
                 for (int i = 0; i < mapSize; i++)
@@ -386,10 +402,9 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[k, j].Text = string.Empty;
-                                    UpdateTileStyle(labelsMap[i, j]);
-                                    UpdateTileStyle(labelsMap[k, j]);
+                                    SetCellValue(labelsMap[i, j], (number * 2).ToString());
+                                    SetCellValue(labelsMap[k, j], string.Empty);
+                                    moved = true;
                                 }
                                 break;
                             }
@@ -408,10 +423,9 @@ namespace _2048WinFormsApp
                         {
                             if (labelsMap[k, j].Text != string.Empty)
                             {
-                                labelsMap[i, j].Text = labelsMap[k, j].Text;
-                                labelsMap[k, j].Text = string.Empty;
-                                UpdateTileStyle(labelsMap[i, j]);
-                                UpdateTileStyle(labelsMap[k, j]);
+                                SetCellValue(labelsMap[i, j], labelsMap[k, j].Text);
+                                SetCellValue(labelsMap[k, j], string.Empty);
+                                moved = true;
                                 break;
                             }
                         }
@@ -419,12 +433,14 @@ namespace _2048WinFormsApp
                 }
             }
 
-            return true;
+            return moved;
         }
 
         private bool PressButtonDown()
         {
             int mapSize = (int)currentBoardSize;
+            bool moved = false;
+
             for (int j = 0; j < mapSize; j++)
             {
                 for (int i = mapSize - 1; i >= 0; i--)
@@ -439,10 +455,9 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[k, j].Text = string.Empty;
-                                    UpdateTileStyle(labelsMap[i, j]);
-                                    UpdateTileStyle(labelsMap[k, j]);
+                                    SetCellValue(labelsMap[i, j], (number * 2).ToString());
+                                    SetCellValue(labelsMap[k, j], string.Empty);
+                                    moved = true;
                                 }
                                 break;
                             }
@@ -461,10 +476,9 @@ namespace _2048WinFormsApp
                         {
                             if (labelsMap[k, j].Text != string.Empty)
                             {
-                                labelsMap[i, j].Text = labelsMap[k, j].Text;
-                                labelsMap[k, j].Text = string.Empty;
-                                UpdateTileStyle(labelsMap[i, j]);
-                                UpdateTileStyle(labelsMap[k, j]);
+                                SetCellValue(labelsMap[i, j], labelsMap[k, j].Text);
+                                SetCellValue(labelsMap[k, j], string.Empty);
+                                moved = true;
                                 break;
                             }
                         }
@@ -472,7 +486,7 @@ namespace _2048WinFormsApp
                 }
             }
 
-            return true;
+            return moved;
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
