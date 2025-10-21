@@ -47,7 +47,7 @@ namespace _2048WinFormsApp
 
         private void CalculateBestScore()
         {
-
+            bestScore = UserResultsManager.GetBestScore();
             ShowBestScore();
         }
 
