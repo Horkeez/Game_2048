@@ -1,11 +1,5 @@
 namespace _2048WinFormsApp
 {
-    public enum BoardSize
-    {
-        Small = 4,
-        Medium = 5,
-        Large = 6
-    }
 
     public partial class MainForm : Form
     {

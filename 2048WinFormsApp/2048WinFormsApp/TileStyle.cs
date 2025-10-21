@@ -33,9 +33,9 @@
         {
             case 1:
             case 2: return 20.0F;
-            case 3: return 18.0F;
-            case 4: return 16.0F;
-            default: return 12.0F;
+            case 3: return 16.0F;
+            case 4: return 13.0F;
+            default: return 10.0F;
         }
     }
 
