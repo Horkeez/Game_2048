@@ -238,7 +238,7 @@ namespace _2048WinFormsApp
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = j - 1; k >= 0; k--)
+                        for (int k = j + 1; k < mapSize; k++)
                         {
                             if (labelsMap[i, k].Text != string.Empty)
                             {
@@ -246,8 +246,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[i, k].Text = string.Empty;
+                                    labelsMap[i, k].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -287,7 +287,7 @@ namespace _2048WinFormsApp
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = j + 1; k < mapSize; k++)
+                        for (int k = j - 1; k >= 0; k--)
                         {
                             if (labelsMap[i, k].Text != string.Empty)
                             {
@@ -295,8 +295,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[i, k].Text = string.Empty;
+                                    labelsMap[i, k].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -336,7 +336,7 @@ namespace _2048WinFormsApp
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = i + 1; k < mapSize; k++)
+                        for (int k = i - 1; k >= 0; k--)
                         {
                             if (labelsMap[k, j].Text != string.Empty)
                             {
@@ -344,8 +344,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[k, j].Text = string.Empty;
+                                    labelsMap[k, j].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -381,11 +381,11 @@ namespace _2048WinFormsApp
             int mapSize = (int)currentBoardSize;
             for (int j = 0; j < mapSize; j++)
             {
-                for (int i = mapSize - 1; i >= 0; i--)
+                for (int i = mapSize - 2; i >= 0; i--)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = i - 1; k >= 0; k--)
+                        for (int k = i + 1; k < mapSize; k++)
                         {
                             if (labelsMap[k, j].Text != string.Empty)
                             {
@@ -393,8 +393,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[k, j].Text = string.Empty;
+                                    labelsMap[k, j].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
