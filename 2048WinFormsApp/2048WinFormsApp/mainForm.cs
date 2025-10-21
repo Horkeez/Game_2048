@@ -29,7 +29,6 @@ namespace _2048WinFormsApp
 
         private void CalculateBestScore()
         {
-
             bestScore = UserResultsManager.GetBestScore();
             ShowBestScore();
         }
@@ -189,23 +188,6 @@ namespace _2048WinFormsApp
 
             if (moved)
             {
-            {
-                case Keys.Right:
-                    moved = PressButtonRight();
-                    break;
-                case Keys.Left:
-                    moved = PressButtonLeft();
-                    break;
-                case Keys.Up:
-                    moved = PressButtonUp();
-                    break;
-                case Keys.Down:
-                    moved = PressButtonDown();
-                    break;
-            }
-
-            if(moved)
-            {
                 GenerateNumber();
                 ShowScore();
                 ShowBestScore();
@@ -225,13 +207,15 @@ namespace _2048WinFormsApp
             }
         }
 
-        private bool PressButtonRight() 
+        private bool PressButtonRight()
         {
-                for (int i = 0; i < mapSize; i++)
+            for (int i = 0; i < mapSize; i++)
+            {
+                for (int j = mapSize - 2; j >= 0; j--)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = j - 1; k >= 0; k--)
+                        for (int k = j + 1; k < mapSize; k++)
                         {
                             if (labelsMap[i, k].Text != string.Empty)
                             {
@@ -239,8 +223,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[i, k].Text = string.Empty;
+                                    labelsMap[i, k].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -266,17 +250,20 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
 
-        private bool PressButtonLeft() 
+        private bool PressButtonLeft()
         {
-                for (int i = 0; i < mapSize; i++)
+            for (int i = 0; i < mapSize; i++)
+            {
+                for (int j = 1; j < mapSize; j++)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = j + 1; k < mapSize; k++)
+                        for (int k = j - 1; k >= 0; k--)
                         {
                             if (labelsMap[i, k].Text != string.Empty)
                             {
@@ -284,8 +271,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[i, k].Text = string.Empty;
+                                    labelsMap[i, k].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -311,17 +298,20 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
 
-        private bool PressButtonUp() 
+        private bool PressButtonUp()
         {
-                for (int j = 0; j < mapSize; j++)
+            for (int j = 0; j < mapSize; j++)
+            {
+                for (int i = 1; i < mapSize; i++)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = i + 1; k < mapSize; k++)
+                        for (int k = i - 1; k >= 0; k--)
                         {
                             if (labelsMap[k, j].Text != string.Empty)
                             {
@@ -329,8 +319,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[k, j].Text = string.Empty;
+                                    labelsMap[k, j].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -356,6 +346,7 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
@@ -364,11 +355,11 @@ namespace _2048WinFormsApp
         {
             for (int j = 0; j < mapSize; j++)
             {
-                for (int i = mapSize - 1; i >= 0; i--)
+                for (int i = mapSize - 2; i >= 0; i--)
                 {
                     if (labelsMap[i, j].Text != string.Empty)
                     {
-                        for (int k = i - 1; k >= 0; k--)
+                        for (int k = i + 1; k < mapSize; k++)
                         {
                             if (labelsMap[k, j].Text != string.Empty)
                             {
@@ -376,8 +367,8 @@ namespace _2048WinFormsApp
                                 {
                                     var number = int.Parse(labelsMap[i, j].Text);
                                     score += number * 2;
-                                    labelsMap[i, j].Text = (number * 2).ToString();
-                                    labelsMap[k, j].Text = string.Empty;
+                                    labelsMap[k, j].Text = (number * 2).ToString();
+                                    labelsMap[i, j].Text = string.Empty;
                                 }
                                 break;
                             }
@@ -403,6 +394,7 @@ namespace _2048WinFormsApp
                         }
                     }
                 }
+            }
 
             return true;
         }
